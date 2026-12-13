@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>마운자로 · 다이어트 통합 케어</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            toss: {
+              bg: '#F2F4F6',
+              card: '#FFFFFF',
+              border: '#E5E8EB',
+              blue: '#3182F6',
+              blueLight: '#E8F3FF',
+              blueDark: '#1B64DA',
+              purple: '#6B5CE7',
+              purpleLight: '#F0EEFF',
+              text: '#191F28',
+              sub: '#4E5968',
+              caption: '#8B95A1',
+              red: '#F04452',
+              redLight: '#FFEBEE',
+              green: '#00B493',
+              greenLight: '#E5F8F4',
+              amber: '#FF9F00',
+              amberLight: '#FFF5E5'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #F2F4F6;
+      color: #191F28;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    html.dark body {
+      background-color: #101318;
+      color: #F2F4F6;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .toss-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid #E5E8EB;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+    html.dark .toss-card {
+      background: #1A1F27;
+      border-color: #2A313D;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+    .sub-box {
+      background: #F9FAFB;
+      border: 1px solid #E5E8EB;
+    }
+    html.dark .sub-box {
+      background: #141820;
+      border-color: #2A313D;
+    }
+    .soft-pill-bg {
+      background: #F2F4F6;
+    }
+    html.dark .soft-pill-bg {
+      background: #141820;
+    }
+    .toss-btn-primary {
+      background-color: #3182F6;
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+    .toss-btn-primary:active {
+      background-color: #1B64DA;
+      transform: scale(0.985);
+    }
+    .toss-btn-secondary {
+      background-color: #E8F3FF;
+      color: #3182F6;
+      transition: all 0.15s ease;
+    }
+    html.dark .toss-btn-secondary {
+      background-color: rgba(49, 130, 246, 0.16);
+      color: #60A5FA;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div id="app" class="max-w-[520px] mx-auto min-h-screen pb-24 relative">
+    
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#F2F4F6]/90 dark:bg-[#101318]/90 backdrop-blur-md border-b border-[#E5E8EB] dark:border-[#2A313D] px-4 pt-3 pb-3">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-[#3182F6] flex items-center justify-center text-white font-bold text-base shadow-xs">M</div>
+          <div>
+            <h1 class="text-[16px] font-bold tracking-tight leading-tight">마운자로 · 다이어트 케어</h1>
+            <p class="text-[11px] text-[#8B95A1] font-medium tabular-nums" id="header-today-date"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="toggleTheme()" id="theme-toggle-btn" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] text-[12px] font-semibold text-[#4E5968] dark:text-gray-300 active:scale-95 transition" title="라이트/다크 전환">
+            🌙
+          </button>
+          <button onclick="openModal('backupModal')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] text-[12px] font-semibold text-[#4E5968] dark:text-gray-200 active:scale-95 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-[#3182F6]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            백업/내보내기
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Dual Mode Switcher -->
+      <div class="bg-[#E5E8EB]/80 dark:bg-[#1A1F27] p-1 rounded-2xl grid grid-cols-2 gap-1">
+        <button id="tab-mode-A" onclick="switchMainMode('A')" class="py-2.5 px-3 rounded-xl text-[13.5px] font-bold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-[#262D38] text-[#3182F6] shadow-2xs">
+          <span>📊</span>
+          <span>A. 다이어트 · 체중</span>
+        </button>
+        <button id="tab-mode-B" onclick="switchMainMode('B')" class="py-2.5 px-3 rounded-xl text-[13.5px] font-bold transition-all flex items-center justify-center gap-1.5 text-[#4E5968] dark:text-gray-400">
+          <span>💉</span>
+          <span>B. 40mg 퀵펜 관리</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MODE A: DIET · WEIGHT · CIRCUMFERENCE · INBODY · PK · PACE            -->
+    <!-- ===================================================================== -->
+    <main id="view-mode-A" class="px-4 pt-3 space-y-4">
+      
+      <!-- Sub-Navigation Pills -->
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="switchSubTabA('home')" id="subA-home" class="sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-bold bg-[#191F28] dark:bg-[#3182F6] text-white transition">홈 요약</button>
+        <button onclick="switchSubTabA('weight')" id="subA-weight" class="sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-white dark:bg-[#1A1F27] text-[#4E5968] dark:text-gray-300 border border-[#E5E8EB] dark:border-[#2A313D] transition">체중 상세·리스트</button>
+        <button onclick="switchSubTabA('circ')" id="subA-circ" class="sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-white dark:bg-[#1A1F27] text-[#4E5968] dark:text-gray-300 border border-[#E5E8EB] dark:border-[#2A313D] transition">신체 둘레</button>
+        <button onclick="switchSubTabA('inbody')" id="subA-inbody" class="sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-white dark:bg-[#1A1F27] text-[#4E5968] dark:text-gray-300 border border-[#E5E8EB] dark:border-[#2A313D] transition">인바디 변화</button>
+        <button onclick="switchSubTabA('pk')" id="subA-pk" class="sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-white dark:bg-[#1A1F27] text-[#4E5968] dark:text-gray-300 border border-[#E5E8EB] dark:border-[#2A313D] transition">약물 농도 추정</button>
+        <button onclick="switchSubTabA('pace')" id="subA-pace" class="sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-white dark:bg-[#1A1F27] text-[#4E5968] dark:text-gray-300 border border-[#E5E8EB] dark:border-[#2A313D] transition">감량 추세 속도</button>
+      </div>
+
+      <!-- Profile & BMI Summary Card -->
+      <section id="section-A-profile" class="toss-card p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span class="text-[13px] font-semibold text-[#4E5968] dark:text-gray-300">현재 체중 및 비만도(BMI)</span>
+              <span id="bmi-badge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#FFEBEE] text-[#F04452]">BMI 28.4 · 1단계 비만</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="profile-current-weight" class="text-[32px] font-extrabold tracking-tight tabular-nums">90.1</span>
+              <span class="text-[16px] font-bold text-[#4E5968] dark:text-gray-400">kg</span>
+              <span id="profile-total-loss-pill" class="ml-1 px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-[#E5F8F4] dark:bg-emerald-950/60 text-[#00B493] tabular-nums">-33.6kg 감량</span>
+            </div>
+          </div>
+          <button onclick="openProfileModal()" class="px-3 py-2 rounded-xl soft-pill-bg text-[#4E5968] dark:text-gray-200 text-[12px] font-bold active:scale-95 transition">
+            내 정보 · 목표설정
+          </button>
+        </div>
+
+        <!-- Goal Progress Bar -->
+        <div class="soft-pill-bg rounded-2xl p-3.5 mb-3">
+          <div class="flex justify-between items-center text-[13px] mb-1.5">
+            <span class="font-semibold text-[#4E5968] dark:text-gray-300">목표 <strong id="profile-goal-weight" class="tabular-nums">75.0kg</strong>까지</span>
+            <span class="font-bold text-[#3182F6] tabular-nums"><span id="profile-remaining-kg">15.1kg</span> 남음 (<span id="profile-progress-pct">69.0</span>%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-[#E5E8EB] dark:bg-[#2A313D] rounded-full overflow-hidden">
+            <div id="profile-progress-bar" class="h-full bg-[#3182F6] rounded-full transition-all duration-500" style="width: 69%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-[#8B95A1] mt-1.5 tabular-nums">
+            <span>시작 <span id="profile-start-weight">123.7kg</span></span>
+            <span>표준체중 대비 <span id="profile-std-diff" class="font-semibold text-[#4E5968] dark:text-gray-300">+20.4kg</span></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="sub-box rounded-xl py-2.5 px-2">
+            <div class="text-[11px] text-[#8B95A1] font-medium">신장 / 만나이</div>
+            <div class="text-[13px] font-bold mt-0.5 tabular-nums"><span id="profile-height-disp">178</span>cm · <span id="profile-age-disp">34</span>세</div>
+          </div>
+          <div class="sub-box rounded-xl py-2.5 px-2">
+            <div class="text-[11px] text-[#8B95A1] font-medium">현재 BMI</div>
+            <div id="profile-bmi-val" class="text-[13px] font-bold text-[#3182F6] mt-0.5 tabular-nums">28.4 kg/m²</div>
+          </div>
+          <div class="sub-box rounded-xl py-2.5 px-2">
+            <div class="text-[11px] text-[#8B95A1] font-medium">추정 약물농도</div>
+            <div id="home-pk-mini" class="text-[13px] font-bold text-[#6B5CE7] mt-0.5 tabular-nums">7.88 mg</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A-1: HOME OVERVIEW -->
+      <div id="panel-A-home" class="space-y-4">
+        <section class="toss-card p-5">
+          <div class="flex items-center justify-between mb-1">
+            <div>
+              <h2 class="text-[17px] font-bold">체중 변화 추세</h2>
+              <p class="text-[11.5px] text-[#8B95A1]">최근 1개월 추이 · 점 터치 시 상세 팝업</p>
+            </div>
+            <button onclick="openQuickWeightModal()" class="toss-btn-primary px-3.5 py-2 rounded-xl text-[12px] font-bold shadow-2xs">
+              + 체중 · 둘레
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 my-3.5">
+            <div class="sub-box rounded-2xl p-3.5">
+              <div class="flex items-center gap-1.5 text-[15px] font-extrabold tabular-nums mb-2">
+                <span id="home-1m-loss">3.5 kg 감량</span>
+                <span class="text-[#00B493] text-xs">📉</span>
+              </div>
+              <div class="space-y-1 text-[12px] tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">시작</span>
+                  <span id="home-1m-start" class="font-semibold text-[#4E5968] dark:text-gray-300">93.6kg</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">현재</span>
+                  <span id="home-1m-curr" class="font-bold text-[#3182F6]">90.1kg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box rounded-2xl p-3.5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2 py-0.5 rounded-lg bg-[#F0EEFF] dark:bg-purple-950/60 text-[#6B5CE7] text-[11.5px] font-bold">마운자로 누적</span>
+                <button onclick="switchMainMode('B')" class="text-[11px] font-semibold text-[#3182F6]">펜 관리 ›</button>
+              </div>
+              <div class="space-y-1 text-[12px] tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">누적</span>
+                  <span id="home-mounjaro-cum" class="font-bold">170.0mg | 36회</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">평균</span>
+                  <span id="home-mounjaro-avg" class="font-semibold text-[#4E5968] dark:text-gray-300">4.7mg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 text-[11px] text-[#8B95A1] mb-1 px-1">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#6B5CE7] inline-block"></span> 주사일</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#8B95A1] inline-block"></span> 일반 측정일</span>
+            <span class="flex items-center gap-1"><span class="w-3 border-t-[1.5px] border-[#00B493] inline-block"></span> 목표체중</span>
+          </div>
+
+          <div id="chart-home-weight" class="w-full h-[195px] my-1"></div>
+
+          <button onclick="switchSubTabA('weight')" class="w-full mt-3 py-3 rounded-2xl toss-btn-secondary text-[13px] font-bold flex items-center justify-center gap-1">
+            <span>세부 그래프 · 날짜별 수치 리스트 보기</span>
+            <span>›</span>
+          </button>
+        </section>
+
+        <!-- Quick Summary Cards Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div onclick="switchSubTabA('pk')" class="toss-card p-4 cursor-pointer active:scale-[0.98] transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11.5px] font-bold text-[#6B5CE7] bg-[#F0EEFF] dark:bg-purple-950/60 px-2 py-0.5 rounded-md">약물 농도</span>
+              <span class="text-[#8B95A1] text-xs">›</span>
+            </div>
+            <div id="home-card-pk-val" class="text-[22px] font-extrabold tabular-nums">7.88<span class="text-[13px] font-semibold ml-0.5">mg</span></div>
+            <p id="home-card-pk-sub" class="text-[11px] text-[#8B95A1] mt-1 tabular-nums">다음 주사 D-7</p>
+          </div>
+
+          <div onclick="switchSubTabA('pace')" class="toss-card p-4 cursor-pointer active:scale-[0.98] transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11.5px] font-bold text-[#00B493] bg-[#E5F8F4] dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">감량 속도</span>
+              <span class="text-[#8B95A1] text-xs">›</span>
+            </div>
+            <div id="home-card-pace-val" class="text-[22px] font-extrabold tabular-nums">-0.96<span class="text-[13px] font-semibold ml-0.5">kg/주</span></div>
+            <p id="home-card-pace-sub" class="text-[11px] text-[#8B95A1] mt-1 tabular-nums">총 27.2% 감량 달성</p>
+          </div>
+        </div>
+
+        <!-- Home InBody Quick Preview -->
+        <section onclick="switchSubTabA('inbody')" class="toss-card p-4 cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-[15px] font-bold">인바디 통합 요약</span>
+              <span id="home-inbody-date" class="text-[11px] text-[#8B95A1] tabular-nums">최근 12/10</span>
+            </div>
+            <span class="text-[12px] font-semibold text-[#3182F6]">3선 그래프 ›</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="soft-pill-bg rounded-xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">체지방률</div>
+              <div id="home-inbody-fat" class="text-[15px] font-extrabold mt-0.5 tabular-nums">24.8%</div>
+            </div>
+            <div class="soft-pill-bg rounded-xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">골격근량</div>
+              <div id="home-inbody-muscle" class="text-[15px] font-extrabold mt-0.5 tabular-nums">38.4kg</div>
+            </div>
+            <div class="soft-pill-bg rounded-xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">내장지방</div>
+              <div id="home-inbody-visceral" class="text-[15px] font-extrabold mt-0.5 tabular-nums">Lv.9</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Home 40mg KwikPen Banner -->
+        <section onclick="switchMainMode('B')" class="toss-card p-4 bg-gradient-to-r from-[#E8F3FF] to-[#F5F9FF] dark:from-[#1A2536] dark:to-[#1A1F27] border-[#3182F6]/20 cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-[#3182F6] text-white flex items-center justify-center text-lg shadow-2xs">💉</div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[14px] font-bold">오늘(다음) 40mg 퀵펜 가이드</span>
+                  <span id="home-banner-dday" class="px-2 py-0.5 rounded-md bg-[#3182F6] text-white text-[11px] font-bold tabular-nums">D-7</span>
+                </div>
+                <p id="home-banner-pen-info" class="text-[12px] text-[#4E5968] dark:text-gray-300 mt-0.5 tabular-nums">5mg (30클릭) 예정</p>
+              </div>
+            </div>
+            <span class="text-[#3182F6] font-bold text-sm">관리 ›</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- A-2: DETAILED WEIGHT GRAPH & LIST -->
+      <div id="panel-A-weight" class="hidden space-y-4">
+        <section class="toss-card p-5">
+          <!-- Period Selector: 1개월(전체일) / 3개월 이상(주사일 무게만) -->
+          <div class="flex items-center justify-between soft-pill-bg p-1 rounded-2xl mb-3">
+            <button onclick="setWeightPeriod('1M')" class="period-btn flex-1 py-2 rounded-xl text-[12px] font-bold bg-white dark:bg-[#262D38] shadow-2xs transition" data-period="1M">1개월</button>
+            <button onclick="setWeightPeriod('3M')" class="period-btn flex-1 py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition" data-period="3M">3개월</button>
+            <button onclick="setWeightPeriod('6M')" class="period-btn flex-1 py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition" data-period="6M">6개월</button>
+            <button onclick="setWeightPeriod('12M')" class="period-btn flex-1 py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition" data-period="12M">12개월</button>
+            <button onclick="setWeightPeriod('ALL')" class="period-btn flex-1 py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition" data-period="ALL">전체</button>
+          </div>
+
+          <p id="detail-filter-notice" class="text-[11px] text-[#3182F6] font-semibold mb-2">
+            * 1개월 탭: 입력한 모든 측정일의 체중을 표시합니다.
+          </p>
+
+          <div class="mb-4">
+            <p id="detail-date-range" class="text-[12px] text-[#8B95A1] font-medium tabular-nums mb-0.5"></p>
+            <h3 class="text-[19px] font-extrabold tracking-tight tabular-nums">
+              목표 <span id="detail-goal-kg">75.0kg</span> 까지, <span id="detail-remain-kg" class="text-[#3182F6]">15.1kg</span> 남았습니다!
+            </h3>
+          </div>
+
+          <!-- Dual Summary Cards -->
+          <div class="grid grid-cols-2 gap-2.5 mb-4">
+            <div class="sub-box rounded-2xl p-3.5">
+              <div class="flex items-center gap-1.5 text-[15px] font-extrabold tabular-nums mb-2">
+                <span id="detail-period-loss">3.5 kg 감량</span>
+                <span class="text-xs">📊</span>
+              </div>
+              <div class="space-y-1 text-[12.5px] tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">시작</span>
+                  <span id="detail-period-start" class="font-semibold">93.6kg</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">현재</span>
+                  <span id="detail-period-curr" class="font-bold text-[#3182F6]">90.1kg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-box rounded-2xl p-3.5">
+              <div class="mb-2">
+                <select id="detail-pen-filter" onchange="renderDetailedWeightSection()" class="w-full px-2.5 py-1.5 rounded-xl border border-[#6B5CE7]/30 bg-[#F0EEFF]/60 dark:bg-purple-950/50 text-[12px] font-bold focus:outline-none">
+                  <option value="ALL">전체 마운자로 합산</option>
+                  <option value="KWIKPEN">40mg 퀵펜 기록</option>
+                  <option value="KR_SINGLE">한국 마운자로 (2.5/5mg)</option>
+                </select>
+              </div>
+              <div class="space-y-1 text-[12px] tabular-nums">
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">누적</span>
+                  <span id="detail-inj-cum" class="font-bold">170.0mg | 36회</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-[#8B95A1]">평균</span>
+                  <span id="detail-inj-avg" class="font-semibold">4.7mg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- View Toggle -->
+          <div class="flex items-center justify-between mb-3">
+            <div class="inline-flex soft-pill-bg p-1 rounded-xl">
+              <button id="btn-weight-view-graph" onclick="toggleWeightViewMode('graph')" class="px-3 py-1.5 rounded-lg text-[12px] font-bold bg-white dark:bg-[#262D38] shadow-2xs transition">그래프 보기</button>
+              <button id="btn-weight-view-list" onclick="toggleWeightViewMode('list')" class="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition">날짜별 리스트</button>
+            </div>
+            <button onclick="openQuickWeightModal()" class="toss-btn-primary px-3.5 py-2 rounded-xl text-[12px] font-bold">
+              + 체중 · 둘레 기록
+            </button>
+          </div>
+
+          <!-- Graph View -->
+          <div id="weight-graph-wrapper">
+            <div class="flex items-center gap-3 text-[11px] text-[#8B95A1] mb-1 px-1 flex-wrap">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-[#6B5CE7] ring-2 ring-[#6B5CE7]/30 inline-block"></span> 마운자로 주사일</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#8B95A1] inline-block"></span> 일반 측정일</span>
+              <span class="flex items-center gap-1"><span class="w-3 border-t-[1.5px] border-[#00B493] inline-block"></span> 목표체중</span>
+              <span class="ml-auto text-[#3182F6] font-semibold">점 터치 시 팝업</span>
+            </div>
+            <div id="chart-detail-weight" class="w-full h-[240px]"></div>
+          </div>
+
+          <!-- List View -->
+          <div id="weight-list-wrapper" class="hidden space-y-2 mt-2"></div>
+        </section>
+      </div>
+
+      <!-- A-3: BODY CIRCUMFERENCE TAB -->
+      <div id="panel-A-circ" class="hidden space-y-4">
+        <section class="toss-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-[18px] font-bold">신체 둘레 치수 변화</h2>
+              <p class="text-[12px] text-[#8B95A1]">정체기 체형 변화 추적 (cm) · 점 터치 시 팝업</p>
+            </div>
+            <button onclick="openQuickWeightModal()" class="toss-btn-primary px-3.5 py-2 rounded-xl text-[12px] font-bold">
+              + 둘레 입력
+            </button>
+          </div>
+
+          <!-- Collapsible Measurement Guide Accordion -->
+          <div class="mb-4 border border-[#E5E8EB] dark:border-[#2A313D] rounded-2xl overflow-hidden">
+            <button onclick="toggleCircGuide('tab-circ-guide')" class="w-full px-4 py-3 soft-pill-bg flex items-center justify-between text-left text-[12.5px] font-bold">
+              <span>📏 신체 둘레 정확한 측정 위치 예시 보기</span>
+              <span class="text-[#3182F6] text-xs">열기/닫기 ▾</span>
+            </button>
+            <div id="tab-circ-guide" class="hidden p-4 bg-white dark:bg-[#141820] border-t border-[#E5E8EB] dark:border-[#2A313D]">
+              <div id="circ-guide-svg-slot-tab"></div>
+            </div>
+          </div>
+
+          <!-- Latest Circumference Summary -->
+          <div class="grid grid-cols-4 gap-2 text-center mb-4 tabular-nums">
+            <div class="sub-box rounded-2xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">허리</div>
+              <div id="circ-latest-waist" class="text-[15px] font-extrabold mt-0.5">-</div>
+              <div id="circ-diff-waist" class="text-[10.5px] font-bold text-[#00B493]">-</div>
+            </div>
+            <div class="sub-box rounded-2xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">복부</div>
+              <div id="circ-latest-belly" class="text-[15px] font-extrabold mt-0.5">-</div>
+              <div id="circ-diff-belly" class="text-[10.5px] font-bold text-[#00B493]">-</div>
+            </div>
+            <div class="sub-box rounded-2xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">가슴</div>
+              <div id="circ-latest-chest" class="text-[15px] font-extrabold mt-0.5">-</div>
+              <div id="circ-diff-chest" class="text-[10.5px] font-bold text-[#3182F6]">-</div>
+            </div>
+            <div class="sub-box rounded-2xl p-2.5">
+              <div class="text-[11px] text-[#8B95A1]">엉덩이</div>
+              <div id="circ-latest-hip" class="text-[15px] font-extrabold mt-0.5">-</div>
+              <div id="circ-diff-hip" class="text-[10.5px] font-bold text-[#6B5CE7]">-</div>
+            </div>
+          </div>
+
+          <!-- Metric Filter -->
+          <div class="grid grid-cols-4 gap-1 soft-pill-bg p-1 rounded-2xl mb-3">
+            <button onclick="setCircMetric('waist')" class="circ-metric-btn py-2 rounded-xl text-[12px] font-bold bg-white dark:bg-[#262D38] text-[#3182F6] shadow-2xs" data-metric="waist">허리</button>
+            <button onclick="setCircMetric('belly')" class="circ-metric-btn py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400" data-metric="belly">복부</button>
+            <button onclick="setCircMetric('chest')" class="circ-metric-btn py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400" data-metric="chest">가슴</button>
+            <button onclick="setCircMetric('hip')" class="circ-metric-btn py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400" data-metric="hip">엉덩이</button>
+          </div>
+
+          <div id="chart-circ" class="w-full h-[215px]"></div>
+
+          <div class="mt-4 pt-3 border-t border-[#E5E8EB] dark:border-[#2A313D]">
+            <h4 class="text-[13.5px] font-bold mb-2">날짜별 둘레 기록</h4>
+            <div id="circ-history-list" class="space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- A-4: INBODY UNIFIED 3-LINE CHART -->
+      <div id="panel-A-inbody" class="hidden space-y-4">
+        <section class="toss-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-[18px] font-bold">인바디(InBody) 3선 통합 추이</h2>
+              <p class="text-[12px] text-[#8B95A1]">체중 · 골격근량 · 체지방률 동시 비교 · 점 터치 시 상세 팝업</p>
+            </div>
+            <button onclick="openInbodyModal()" class="toss-btn-primary px-3.5 py-2 rounded-xl text-[12px] font-bold">
+              + 인바디 입력
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-3 tabular-nums">
+            <div class="sub-box rounded-2xl p-3">
+              <div class="flex items-center gap-1.5 text-[11px] text-[#8B95A1] font-medium">
+                <span class="w-2.5 h-0.5 bg-[#3182F6] inline-block"></span> 체중
+              </div>
+              <div id="inbody-latest-weight" class="text-[17px] font-extrabold mt-0.5">91.3kg</div>
+              <div id="inbody-diff-weight" class="text-[11px] font-bold text-[#3182F6] mt-0.5">-32.4kg</div>
+            </div>
+            <div class="sub-box rounded-2xl p-3">
+              <div class="flex items-center gap-1.5 text-[11px] text-[#8B95A1] font-medium">
+                <span class="w-2.5 h-0.5 bg-[#00B493] inline-block"></span> 골격근량
+              </div>
+              <div id="inbody-latest-muscle" class="text-[17px] font-extrabold mt-0.5">38.4kg</div>
+              <div id="inbody-diff-muscle" class="text-[11px] font-bold text-[#00B493] mt-0.5">-1.2kg</div>
+            </div>
+            <div class="sub-box rounded-2xl p-3">
+              <div class="flex items-center gap-1.5 text-[11px] text-[#8B95A1] font-medium">
+                <span class="w-2.5 h-0.5 bg-[#FF9F00] inline-block"></span> 체지방률
+              </div>
+              <div id="inbody-latest-fat" class="text-[17px] font-extrabold mt-0.5">24.8%</div>
+              <div id="inbody-diff-fat" class="text-[11px] font-bold text-[#FF9F00] mt-0.5">-9.4%p</div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-center gap-4 text-[11px] text-[#8B95A1] mb-1">
+            <span class="flex items-center gap-1"><span class="w-3 border-t-[1.5px] border-[#3182F6] inline-block"></span> 체중(kg)</span>
+            <span class="flex items-center gap-1"><span class="w-3 border-t-[1.5px] border-[#00B493] inline-block"></span> 골격근량(kg)</span>
+            <span class="flex items-center gap-1"><span class="w-3 border-t-[1.5px] border-[#FF9F00] inline-block"></span> 체지방률(%)</span>
+          </div>
+
+          <!-- Unified 3-Line InBody SVG Chart -->
+          <div id="chart-inbody" class="w-full h-[240px]"></div>
+
+          <div class="mt-4 pt-3 border-t border-[#E5E8EB] dark:border-[#2A313D]">
+            <h4 class="text-[13.5px] font-bold mb-2">측정 이력 리스트</h4>
+            <div id="inbody-history-list" class="space-y-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- A-5: PK DRUG CONCENTRATION -->
+      <div id="panel-A-pk" class="hidden space-y-4">
+        <section class="toss-card overflow-hidden">
+          <button onclick="togglePkGuide()" class="w-full p-4 flex items-center justify-between text-left">
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full border border-[#4E5968] text-[11px] font-bold flex items-center justify-center">i</span>
+              <span class="text-[15px] font-bold">그래프 더 쉽게 이해하기</span>
+            </div>
+            <svg id="pk-guide-chevron" class="w-5 h-5 text-[#FF9F00] transform transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <div id="pk-guide-body" class="hidden px-5 pb-5 pt-2 border-t border-[#E5E8EB] dark:border-[#2A313D]">
+            <div class="space-y-1 text-[13px] mb-3">
+              <p class="font-bold">터제파타이드 반감기: <span class="text-[#6B5CE7]">약 5일 뒤 (116~120시간)</span></p>
+              <p class="font-bold">최고 농도 도달: <span class="text-[#3182F6]">약 1일~3일 뒤 (8~72시간)</span></p>
+            </div>
+            <div class="soft-pill-bg rounded-xl p-3 text-[12px] text-[#4E5968] dark:text-gray-300 leading-relaxed">
+              약물 투여 후 체내 혈중 농도가 절반으로 줄어드는 데 약 5일(120시간)이 걸리므로, 매주 1회 주사 시 체내 잔존 농도가 중첩되며 유지됩니다.
+            </div>
+          </div>
+        </section>
+
+        <section class="toss-card p-5">
+          <div class="mb-3">
+            <h3 class="text-[18px] font-bold">현재 약물 농도 추정</h3>
+            <p id="pk-ref-date" class="text-[12px] text-[#8B95A1] tabular-nums"></p>
+          </div>
+
+          <div class="sub-box rounded-2xl p-4 mb-4">
+            <div class="flex items-baseline gap-1.5 mb-3">
+              <span id="pk-current-mg" class="text-[34px] font-extrabold text-[#6B5CE7] tracking-tight tabular-nums">7.88</span>
+              <span class="text-[18px] font-bold text-[#6B5CE7]">mg</span>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-[#E5E8EB] dark:border-[#2A313D] text-[12px] tabular-nums">
+              <div>
+                <span class="text-[#8B95A1] mr-1.5">최근 주사</span>
+                <strong id="pk-last-inj-date">-</strong>
+              </div>
+              <div>
+                <span class="text-[#8B95A1] mr-1.5">다음 주사</span>
+                <strong id="pk-next-inj-dday" class="text-[#3182F6]">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right text-[11px] text-[#3182F6] font-semibold mb-1">그래프 위 날짜/점을 터치하면 농도 팝업이 열립니다</div>
+          <div id="chart-pk-curve" class="w-full h-[235px]"></div>
+
+          <div class="flex items-center justify-center gap-4 mt-4 text-[12px] font-medium text-[#4E5968] dark:text-gray-300">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#6B5CE7] inline-block"></span> 주사일</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#FF9F00] inline-block"></span> 현재 날짜</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-[#6B5CE7] bg-white inline-block"></span> 다음 주사 예정</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- A-6: WEIGHT LOSS PACE -->
+      <div id="panel-A-pace" class="hidden space-y-4">
+        <section class="toss-card p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">🐥</span>
+            <h3 class="text-[18px] font-extrabold tabular-nums">
+              <span id="pace-goal-kg">75.0kg</span> 목표까지 <span id="pace-remain-kg" class="text-[#3182F6]">15.1kg</span> 남음
+            </h3>
+          </div>
+          <div class="bg-[#F0EEFF]/70 dark:bg-purple-950/40 rounded-2xl p-3.5 flex items-center justify-between flex-wrap gap-2">
+            <div class="text-[14px] font-bold tabular-nums">
+              체중 <span id="pace-start-kg" class="text-[#4E5968] dark:text-gray-300">123.7</span> → <span id="pace-curr-kg">90.1kg</span>
+            </div>
+            <span id="pace-loss-badge" class="px-3 py-1 rounded-full bg-white dark:bg-[#262D38] text-[#6B5CE7] text-[12px] font-extrabold shadow-2xs tabular-nums">
+              -33.6kg (27.2% 감량)
+            </span>
+          </div>
+        </section>
+
+        <section class="toss-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[17px] font-bold">감량 속도 그래프</h3>
+            <span id="pace-mounjaro-badge" class="px-2.5 py-1 rounded-xl bg-[#F0EEFF] dark:bg-purple-950/60 text-[#6B5CE7] text-[11px] font-bold tabular-nums">
+              마운자로 36회 / 평균 4.7mg
+            </span>
+          </div>
+
+          <div id="chart-pace-curve" class="w-full h-[240px]"></div>
+
+          <div class="flex items-center justify-center gap-4 my-3 text-[11.5px] font-medium text-[#4E5968] dark:text-gray-300 flex-wrap">
+            <span class="flex items-center gap-1.5"><span class="w-4 border-t-[1.5px] border-dashed border-[#8B95A1] inline-block"></span> 감량 예측</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 border-t-[1.5px] border-[#00B493] inline-block"></span> 목표체중</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6B5CE7] inline-block"></span> 내 체중 기록</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <div class="soft-pill-bg rounded-2xl p-4 text-center">
+              <div class="text-[12px] text-[#8B95A1] font-medium mb-1">주당(week) 감량</div>
+              <div id="pace-per-week" class="text-[22px] font-extrabold tabular-nums">0.96kg</div>
+            </div>
+            <div class="soft-pill-bg rounded-2xl p-4 text-center">
+              <div class="text-[12px] text-[#8B95A1] font-medium mb-1">주사 횟수당 감량</div>
+              <div id="pace-per-shot" class="text-[22px] font-extrabold tabular-nums">0.93kg</div>
+            </div>
+          </div>
+
+          <div class="mt-3 p-3.5 rounded-2xl bg-[#E8F3FF] dark:bg-blue-950/40 flex items-center justify-between text-[13px]">
+            <span class="font-semibold text-[#4E5968] dark:text-gray-300">현재 속도 유지 시 목표 도달 예상</span>
+            <strong id="pace-eta-date" class="text-[#3182F6] font-extrabold tabular-nums">-</strong>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODE B: 40MG KWIKPEN & KOREAN MOUNJARO MANAGEMENT                     -->
+    <!-- ===================================================================== -->
+    <main id="view-mode-B" class="hidden px-4 pt-3 space-y-4">
+      
+      <!-- 1. Distinguished Card: Last Injection vs Today's Guide -->
+      <section class="toss-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#F0EEFF] dark:bg-purple-950/60 text-[#6B5CE7] text-[12px] font-extrabold">40mg 퀵펜 전용</span>
+            <span class="text-[12px] text-[#8B95A1]">정규 40mg / 골든포함 50mg</span>
+          </div>
+          <span id="pen-next-dday-badge" class="px-2.5 py-1 rounded-lg bg-[#3182F6] text-white text-[12px] font-extrabold tabular-nums">D-7</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <!-- Last Dose Box -->
+          <div class="sub-box rounded-2xl p-3.5">
+            <div class="text-[11px] font-bold text-[#8B95A1] mb-1">직전(마지막) 투약</div>
+            <div id="pen-last-dose-mg" class="text-[20px] font-extrabold tabular-nums">5.0mg</div>
+            <div id="pen-last-dose-meta" class="text-[11.5px] text-[#4E5968] dark:text-gray-300 mt-1 tabular-nums leading-snug">
+              12/13 · 30클릭<br/>복부 좌측
+            </div>
+          </div>
+
+          <!-- Today / Next Guide Box -->
+          <div class="rounded-2xl p-3.5 bg-[#E8F3FF]/80 dark:bg-blue-950/40 border border-[#3182F6]/30">
+            <div class="text-[11px] font-bold text-[#3182F6] mb-1">오늘(다음) 투약 가이드</div>
+            <div id="pen-today-guide-mg" class="text-[20px] font-extrabold text-[#3182F6] tabular-nums">5.0mg (30클릭)</div>
+            <div id="pen-today-guide-meta" class="text-[11.5px] text-[#191F28] dark:text-gray-200 mt-1 tabular-nums leading-snug">
+              예정일: 12/20 (일)<br/>권장부위: <strong>복부 우측</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Cycle Progress -->
+        <div class="mb-4">
+          <div class="flex justify-between text-[12px] text-[#4E5968] dark:text-gray-300 mb-1.5 tabular-nums">
+            <span>투약 주기 경과율</span>
+            <span id="pen-cycle-pct" class="font-bold text-[#3182F6]">0% 경과</span>
+          </div>
+          <div class="w-full h-2.5 soft-pill-bg rounded-full overflow-hidden">
+            <div id="pen-cycle-bar" class="h-full bg-[#3182F6] rounded-full transition-all duration-500" style="width: 5%"></div>
+          </div>
+        </div>
+
+        <button onclick="openDoseModal()" class="w-full py-3.5 rounded-2xl toss-btn-primary text-[14.5px] font-bold shadow-xs flex items-center justify-center gap-2 mb-2.5">
+          <span>💉</span>
+          <span>40mg 퀵펜 투약 기록하기 (과거 체중 동시입력)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="downloadNextShotICS()" class="py-2.5 px-3 rounded-xl soft-pill-bg text-[12px] font-bold text-[#4E5968] dark:text-gray-200 flex items-center justify-center gap-1.5">
+            <span>📅</span>
+            <span>일주일 후 캘린더(.ics)</span>
+          </button>
+          <button onclick="openModal('splitCalcModal')" class="py-2.5 px-3 rounded-xl soft-pill-bg text-[12px] font-bold text-[#4E5968] dark:text-gray-200 flex items-center justify-center gap-1.5">
+            <span>🧮</span>
+            <span>40mg 펜 클릭 계산기</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Pen Capacity + Count -> Depletion Date & (N주 분량) Calculator -->
+      <section class="toss-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-[16px] font-bold">보유 펜 소진 예상일 · 분량 계산</h3>
+            <p class="text-[11.5px] text-[#8B95A1]">마지막 투약 용량(<strong id="stock-ref-dose" class="text-[#3182F6]">5.0mg</strong>) 기준으로 자동 계산</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <div class="sub-box rounded-2xl p-3">
+            <label class="block text-[11px] font-bold text-[#8B95A1] mb-1">펜 1개당 용량 (mg)</label>
+            <select id="inp-stock-pen-cap" onchange="updateStockInputs()" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-[14px] tabular-nums">
+              <option value="50">50mg (골든도스 포함)</option>
+              <option value="40">40mg (정규 4회 기준)</option>
+            </select>
+          </div>
+          <div class="sub-box rounded-2xl p-3">
+            <label class="block text-[11px] font-bold text-[#8B95A1] mb-1">보유 펜 총 개수 (개)</label>
+            <input type="number" min="1" max="50" id="inp-stock-pen-qty" oninput="updateStockInputs()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-[14px] text-[#3182F6] tabular-nums" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-4 bg-[#FFF5E5]/80 dark:bg-amber-950/30 border border-[#FF9F00]/30 text-center">
+          <div class="text-[11.5px] font-bold text-[#FF9F00] mb-1">전체 보유 잔량 소진 예상일</div>
+          <div id="stock-deplete-result" class="text-[18px] font-extrabold tabular-nums">
+            2027년 4월 25일 (19주 분량)
+          </div>
+          <div id="stock-deplete-sub" class="text-[11.5px] text-[#4E5968] dark:text-gray-300 mt-1 tabular-nums">
+            현재 사용 중인 펜 잔여 45mg + 미개봉 1펜(50mg) = 총 95mg 남음
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Current Active 40mg KwikPen Remaining Status -->
+      <section class="toss-card p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-[16px] font-bold">현재 사용 중인 40mg 퀵펜 잔량</h3>
+              <span id="active-pen-round-badge" class="px-2 py-0.5 rounded-full bg-[#E5F8F4] dark:bg-emerald-950/60 text-[#00B493] text-[11px] font-bold tabular-nums">1회 사용</span>
+            </div>
+            <p id="active-pen-expiry-text" class="text-[12px] text-[#8B95A1] mt-0.5 tabular-nums">개봉 후 30일 권장기한까지 D-30 남음</p>
+          </div>
+          <button onclick="startNewPenCycle()" class="px-2.5 py-1.5 rounded-xl soft-pill-bg text-[11px] font-bold text-[#3182F6]">
+            새 펜 개봉 리셋
+          </button>
+        </div>
+
+        <div class="sub-box rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex justify-between items-center text-[13px] tabular-nums">
+            <span class="text-[#8B95A1]">누적 투약량</span>
+            <strong id="active-pen-used-disp" class="text-[#191F28] dark:text-white">5.0mg (30클릭)</strong>
+          </div>
+          <div class="w-full h-3 soft-pill-bg rounded-full overflow-hidden">
+            <div id="active-pen-progress-bar" class="h-full bg-gradient-to-r from-[#00B493] to-[#3182F6] rounded-full transition-all duration-500" style="width: 90%"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[12px] tabular-nums">
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D]">
+              <div class="text-[10.5px] text-[#8B95A1]">정규 40mg 기준 잔량</div>
+              <div id="active-pen-rem-40" class="font-extrabold text-[#3182F6] mt-0.5">35.0mg (7회)</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D]">
+              <div class="text-[10.5px] text-[#8B95A1]">골든포함 50mg 기준 잔량</div>
+              <div id="active-pen-rem-50" class="font-extrabold text-[#6B5CE7] mt-0.5">45.0mg (9회)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Korean Mounjaro Simple Count Input (2.5mg & 5.0mg) -->
+      <section class="toss-card p-5">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="text-[16px] font-bold">한국 마운자로 1회용 펜 간편 횟수 입력</h3>
+            <p class="text-[11.5px] text-[#8B95A1]">날짜 없이 맞은 횟수만 적으면 A메뉴 누적 통계에 합산됩니다</p>
+          </div>
+          <span id="kr-pen-total-badge" class="px-2.5 py-1 rounded-xl bg-[#E5F8F4] dark:bg-emerald-950/60 text-[#00B493] text-[12px] font-extrabold tabular-nums">0회 · 0mg</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mt-3 tabular-nums">
+          <div class="sub-box rounded-2xl p-3.5">
+            <div class="text-[12px] font-bold text-[#4E5968] dark:text-gray-300 mb-2">한국펜 2.5 mg 횟수</div>
+            <div class="flex items-center justify-between gap-1.5">
+              <button onclick="adjustKrCount('2.5', -1)" class="w-9 h-9 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-base">−</button>
+              <input type="number" min="0" id="inp-kr-25-count" oninput="setKrCountDirect()" class="w-16 text-center py-1.5 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-[16px] text-[#00B493]" />
+              <button onclick="adjustKrCount('2.5', 1)" class="w-9 h-9 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-base">+</button>
+            </div>
+          </div>
+
+          <div class="sub-box rounded-2xl p-3.5">
+            <div class="text-[12px] font-bold text-[#4E5968] dark:text-gray-300 mb-2">한국펜 5.0 mg 횟수</div>
+            <div class="flex items-center justify-between gap-1.5">
+              <button onclick="adjustKrCount('5.0', -1)" class="w-9 h-9 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-base">−</button>
+              <input type="number" min="0" id="inp-kr-50-count" oninput="setKrCountDirect()" class="w-16 text-center py-1.5 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-[16px] text-[#00B493]" />
+              <button onclick="adjustKrCount('5.0', 1)" class="w-9 h-9 rounded-xl bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] font-extrabold text-base">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 40mg KwikPen Injection History Graph & Log List -->
+      <section class="toss-card p-5">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="text-[16px] font-bold">40mg 퀵펜 투약 추이 및 일지</h3>
+            <p class="text-[11px] text-[#8B95A1]">최근 40mg 퀵펜 투여 용량(mg) 및 다이얼 클릭 이력</p>
+          </div>
+          <span id="dose-log-count-label" class="text-[12px] font-bold text-[#6B5CE7] tabular-nums">총 20건</span>
+        </div>
+
+        <div id="chart-dose-history" class="w-full h-[185px] mb-4"></div>
+
+        <div id="dose-history-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-0.5"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- POPUP MODAL FOR GRAPH POINT DETAILS                                     -->
+  <!-- ======================================================================= -->
+  <div id="pointPopupModal" onclick="closeModal('pointPopupModal')" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#1A1F27] w-full max-w-[360px] rounded-[24px] p-5 shadow-xl border border-[#E5E8EB] dark:border-[#2A313D]">
+      <div class="flex items-center justify-between mb-3">
+        <span id="popup-badge" class="px-2.5 py-1 rounded-lg bg-[#E8F3FF] text-[#3182F6] text-[11px] font-extrabold">상세 기록</span>
+        <button onclick="closeModal('pointPopupModal')" class="w-7 h-7 rounded-full soft-pill-bg text-[#8B95A1] flex items-center justify-center text-xs font-bold">✕</button>
+      </div>
+      <h4 id="popup-title" class="text-[18px] font-extrabold mb-2 tabular-nums">26년 12월 13일(일)</h4>
+      <div id="popup-body" class="space-y-2 text-[13.5px] text-[#4E5968] dark:text-gray-200 tabular-nums"></div>
+      <button onclick="closeModal('pointPopupModal')" class="w-full mt-4 py-2.5 rounded-xl toss-btn-primary text-[13px] font-bold">확인</button>
+    </div>
+  </div>
+
+  <!-- Profile & Goal Weight Settings Modal -->
+  <div id="profileModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1A1F27] w-full max-w-[520px] rounded-t-[26px] sm:rounded-[26px] p-6 animate-slide-up max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[18px] font-extrabold">내 정보 및 목표 체중 설정</h3>
+        <button onclick="closeModal('profileModal')" class="w-8 h-8 rounded-full soft-pill-bg flex items-center justify-center font-bold">✕</button>
+      </div>
+      <form onsubmit="saveProfileForm(event)" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">신장 (cm)</label>
+            <input type="number" step="0.1" id="inp-prof-height" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">만 나이 (세)</label>
+            <input type="number" id="inp-prof-age" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold tabular-nums" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">성별</label>
+            <select id="inp-prof-gender" class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold">
+              <option value="M">남성</option>
+              <option value="F">여성</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">다이어트 시작일</label>
+            <input type="date" id="inp-prof-start-date" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold tabular-nums" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">시작 체중 (kg)</label>
+            <input type="number" step="0.1" id="inp-prof-start-weight" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-[#00B493] mb-1">목표 체중 (kg · 실선표시)</label>
+            <input type="number" step="0.1" id="inp-prof-goal-weight" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-extrabold text-[#00B493] tabular-nums" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl toss-btn-primary text-[15px] font-bold mt-2">저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Unified Weight + Circumference Input Modal (No Cheating, No Memo) -->
+  <div id="weightModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1A1F27] w-full max-w-[520px] rounded-t-[26px] sm:rounded-[26px] p-6 animate-slide-up max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="weight-modal-title" class="text-[18px] font-extrabold">체중 · 신체 둘레 기록</h3>
+        <button onclick="closeModal('weightModal')" class="w-8 h-8 rounded-full soft-pill-bg flex items-center justify-center font-bold">✕</button>
+      </div>
+      <form onsubmit="saveWeightForm(event)" class="space-y-3.5">
+        <input type="hidden" id="inp-weight-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">측정 날짜</label>
+            <input type="date" id="inp-weight-date" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-[#3182F6] mb-1">체중 (kg)</label>
+            <input type="number" step="0.1" id="inp-weight-val" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-extrabold text-[#3182F6] text-[16px] tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Integrated Body Circumference Inputs -->
+        <div class="pt-2 border-t border-[#E5E8EB] dark:border-[#2A313D]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[12.5px] font-bold">신체 둘레 입력 (선택사항 · cm)</span>
+            <button type="button" onclick="toggleCircGuide('modal-circ-guide')" class="text-[11.5px] font-bold text-[#3182F6]">
+              📏 측정 위치 예시 ▾
+            </button>
+          </div>
+
+          <div id="modal-circ-guide" class="hidden mb-3 p-3 rounded-2xl soft-pill-bg">
+            <div id="circ-guide-svg-slot-modal"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 tabular-nums">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#8B95A1] mb-1">허리둘레 (cm)</label>
+              <input type="number" step="0.1" id="inp-circ-waist" placeholder="예: 84.0" class="w-full px-3 py-2.5 rounded-xl soft-pill-bg font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#8B95A1] mb-1">복부둘레 (cm)</label>
+              <input type="number" step="0.1" id="inp-circ-belly" placeholder="예: 88.5" class="w-full px-3 py-2.5 rounded-xl soft-pill-bg font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#8B95A1] mb-1">가슴둘레 (cm)</label>
+              <input type="number" step="0.1" id="inp-circ-chest" placeholder="예: 101.0" class="w-full px-3 py-2.5 rounded-xl soft-pill-bg font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#8B95A1] mb-1">엉덩이둘레 (cm)</label>
+              <input type="number" step="0.1" id="inp-circ-hip" placeholder="예: 99.0" class="w-full px-3 py-2.5 rounded-xl soft-pill-bg font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl toss-btn-primary text-[15px] font-bold mt-2">저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- InBody Input Modal -->
+  <div id="inbodyModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1A1F27] w-full max-w-[520px] rounded-t-[26px] sm:rounded-[26px] p-6 animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[18px] font-extrabold">인바디(InBody) 수치 입력</h3>
+        <button onclick="closeModal('inbodyModal')" class="w-8 h-8 rounded-full soft-pill-bg flex items-center justify-center font-bold">✕</button>
+      </div>
+      <form onsubmit="saveInbodyForm(event)" class="space-y-3.5 tabular-nums">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">측정일</label>
+            <input type="date" id="inp-inb-date" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-[#3182F6] mb-1">체중 (kg)</label>
+            <input type="number" step="0.1" id="inp-inb-weight" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold text-[#3182F6]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-[#00B493] mb-1">골격근량 (kg)</label>
+            <input type="number" step="0.1" id="inp-inb-muscle" required class="w-full px-3 py-3 rounded-2xl soft-pill-bg font-bold text-[#00B493]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#FF9F00] mb-1">체지방률 (%)</label>
+            <input type="number" step="0.1" id="inp-inb-fat" required class="w-full px-3 py-3 rounded-2xl soft-pill-bg font-bold text-[#FF9F00]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#8B95A1] mb-1">내장지방(Lv)</label>
+            <input type="number" step="1" id="inp-inb-visceral" value="9" required class="w-full px-3 py-3 rounded-2xl soft-pill-bg font-bold" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl toss-btn-primary text-[15px] font-bold mt-2">인바디 저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 40mg KwikPen Dose Record Modal (With Past Weight Input) -->
+  <div id="doseModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1A1F27] w-full max-w-[520px] rounded-t-[26px] sm:rounded-[26px] p-6 animate-slide-up max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="dose-modal-title" class="text-[18px] font-extrabold">40mg 퀵펜 투약 기록</h3>
+        <button onclick="closeModal('doseModal')" class="w-8 h-8 rounded-full soft-pill-bg flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveDoseForm(event)" class="space-y-3.5">
+        <input type="hidden" id="inp-dose-id" />
+
+        <!-- Quick Presets for 40mg KwikPen (10mg per 60 clicks) -->
+        <div>
+          <label class="block text-[12px] font-bold text-[#8B95A1] mb-1.5">40mg 퀵펜 용량 빠른 선택 (1회 정량 10mg = 60클릭)</label>
+          <div class="grid grid-cols-4 gap-1.5 tabular-nums">
+            <button type="button" onclick="apply40Preset(2.5, 15)" class="py-2 rounded-xl soft-pill-bg text-[12px] font-bold hover:bg-[#E8F3FF] hover:text-[#3182F6]">2.5mg<br/><span class="text-[10px] text-[#8B95A1]">15클릭</span></button>
+            <button type="button" onclick="apply40Preset(5.0, 30)" class="py-2 rounded-xl soft-pill-bg text-[12px] font-bold hover:bg-[#E8F3FF] hover:text-[#3182F6]">5.0mg<br/><span class="text-[10px] text-[#8B95A1]">30클릭</span></button>
+            <button type="button" onclick="apply40Preset(7.5, 45)" class="py-2 rounded-xl soft-pill-bg text-[12px] font-bold hover:bg-[#E8F3FF] hover:text-[#3182F6]">7.5mg<br/><span class="text-[10px] text-[#8B95A1]">45클릭</span></button>
+            <button type="button" onclick="apply40Preset(10.0, 60)" class="py-2 rounded-xl soft-pill-bg text-[12px] font-bold hover:bg-[#E8F3FF] hover:text-[#3182F6]">10.0mg<br/><span class="text-[10px] text-[#8B95A1]">60클릭</span></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 tabular-nums">
+          <div>
+            <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">투약 날짜 (과거일 가능)</label>
+            <input type="date" id="inp-dose-date" required class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-bold" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-bold text-[#00B493] mb-1">투약 당일 체중 (kg · 선택)</label>
+            <input type="number" step="0.1" id="inp-dose-weight" placeholder="입력 시 체중 동시반영" class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-extrabold text-[#00B493]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 tabular-nums">
+          <div>
+            <label class="block text-[11px] font-bold text-[#8B95A1] mb-1">투여 용량(mg)</label>
+            <input type="number" step="0.25" id="inp-dose-mg" value="5" oninput="onDoseMgChange40()" required class="w-full px-3 py-3 rounded-2xl soft-pill-bg font-extrabold text-[#3182F6]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#8B95A1] mb-1">투여 클릭수</label>
+            <input type="number" id="inp-dose-clicks" value="30" min="0" max="60" class="w-full px-3 py-3 rounded-2xl soft-pill-bg font-extrabold text-[#6B5CE7]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#8B95A1] mb-1">공기빼기 클릭</label>
+            <input type="number" id="inp-dose-prime" value="2" min="0" max="10" class="w-full px-3 py-3 rounded-2xl soft-pill-bg font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-bold text-[#8B95A1] mb-1.5">주사 부위</label>
+          <div class="grid grid-cols-3 gap-1.5 text-[12px]">
+            <label class="cursor-pointer"><input type="radio" name="injSite" value="복부 좌측" class="peer hidden" /><div class="py-2 text-center rounded-xl soft-pill-bg font-semibold peer-checked:bg-[#3182F6] peer-checked:text-white">복부 좌측</div></label>
+            <label class="cursor-pointer"><input type="radio" name="injSite" value="복부 우측" checked class="peer hidden" /><div class="py-2 text-center rounded-xl soft-pill-bg font-semibold peer-checked:bg-[#3182F6] peer-checked:text-white">복부 우측</div></label>
+            <label class="cursor-pointer"><input type="radio" name="injSite" value="허벅지 좌측" class="peer hidden" /><div class="py-2 text-center rounded-xl soft-pill-bg font-semibold peer-checked:bg-[#3182F6] peer-checked:text-white">허벅지 좌측</div></label>
+            <label class="cursor-pointer"><input type="radio" name="injSite" value="허벅지 우측" class="peer hidden" /><div class="py-2 text-center rounded-xl soft-pill-bg font-semibold peer-checked:bg-[#3182F6] peer-checked:text-white">허벅지 우측</div></label>
+            <label class="cursor-pointer"><input type="radio" name="injSite" value="팔 좌측" class="peer hidden" /><div class="py-2 text-center rounded-xl soft-pill-bg font-semibold peer-checked:bg-[#3182F6] peer-checked:text-white">팔 좌측</div></label>
+            <label class="cursor-pointer"><input type="radio" name="injSite" value="팔 우측" class="peer hidden" /><div class="py-2 text-center rounded-xl soft-pill-bg font-semibold peer-checked:bg-[#3182F6] peer-checked:text-white">팔 우측</div></label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl toss-btn-primary text-[15px] font-bold mt-2">투약 기록 저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 40mg Split Click Calculator Modal -->
+  <div id="splitCalcModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1A1F27] w-full max-w-[440px] rounded-t-[26px] sm:rounded-[26px] p-6 animate-slide-up">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-[18px] font-extrabold">🧮 40mg 퀵펜 나눠맞기 계산기</h3>
+        <button onclick="closeModal('splitCalcModal')" class="w-8 h-8 rounded-full soft-pill-bg flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-[12px] text-[#8B95A1] mb-4">40mg 퀵펜(1회 정량 10mg = 60클릭) 기준입니다.</p>
+      <div class="mb-4">
+        <label class="block text-[12px] font-bold text-[#8B95A1] mb-1">원하는 1회 투여 용량 선택</label>
+        <select id="calc40-target" onchange="update40Calc()" class="w-full px-3.5 py-3 rounded-2xl soft-pill-bg font-extrabold text-[#3182F6] tabular-nums">
+          <option value="2.5">2.5 mg (1단계)</option>
+          <option value="5" selected>5.0 mg (2단계)</option>
+          <option value="7.5">7.5 mg (3단계)</option>
+          <option value="10">10.0 mg (4단계 정량)</option>
+        </select>
+      </div>
+      <div class="rounded-2xl p-4 bg-[#E8F3FF] dark:bg-blue-950/40 text-center space-y-1.5 tabular-nums">
+        <div class="text-[12px] font-bold text-[#3182F6]">다이얼 회전 클릭 수</div>
+        <div id="calc40-clicks" class="text-[34px] font-extrabold">30 클릭</div>
+        <div id="calc40-detail" class="text-[12px] text-[#4E5968] dark:text-gray-300">정규 40mg 기준 8회 / 골든포함 50mg 기준 10회 사용</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Export / 2-Step Reset Modal -->
+  <div id="backupModal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1A1F27] w-full max-w-[520px] rounded-t-[26px] sm:rounded-[26px] p-6 animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-[18px] font-extrabold">데이터 백업 · 내보내기 · 초기화</h3>
+        <button onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full soft-pill-bg flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="exportJSONBackup()" class="w-full p-4 rounded-2xl bg-[#E8F3FF] dark:bg-blue-950/50 text-left flex items-center justify-between">
+          <div>
+            <div class="text-[14px] font-extrabold text-[#3182F6]">JSON 전체 데이터 백업 다운로드</div>
+            <div class="text-[11px] text-[#4E5968] dark:text-gray-300 mt-0.5">체중·둘레·인바디·투약·재고 데이터를 파일로 저장</div>
+          </div>
+          <span class="text-[#3182F6] font-bold text-lg">↓</span>
+        </button>
+
+        <label class="w-full p-4 rounded-2xl soft-pill-bg text-left flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="text-[14px] font-extrabold">JSON 백업 파일 불러오기 (복원)</div>
+            <div class="text-[11px] text-[#8B95A1] mt-0.5">저장해둔 .json 파일을 선택해 복원</div>
+          </div>
+          <span class="font-bold text-lg">↑</span>
+          <input type="file" accept=".json" onchange="importJSONBackup(event)" class="hidden" />
+        </label>
+
+        <button onclick="exportCSVExcel()" class="w-full p-4 rounded-2xl bg-[#E5F8F4] dark:bg-emerald-950/50 text-left flex items-center justify-between">
+          <div>
+            <div class="text-[14px] font-extrabold text-[#00B493]">엑셀(CSV) 시트 내보내기</div>
+            <div class="text-[11px] text-[#4E5968] dark:text-gray-300 mt-0.5">날짜별 체중·둘레·투약 기록을 CSV로 저장</div>
+          </div>
+          <span class="text-[#00B493] font-bold text-sm">CSV</span>
+        </button>
+
+        <!-- Two-step Reset Box -->
+        <div class="pt-3 border-t border-[#E5E8EB] dark:border-[#2A313D]">
+          <div id="reset-step1-box" class="grid grid-cols-2 gap-2">
+            <button onclick="triggerResetStep1()" class="py-3 px-3 rounded-xl bg-[#FFEBEE] dark:bg-red-950/50 text-[#F04452] text-[12px] font-bold">
+              전체 데이터 초기화
+            </button>
+            <button onclick="restoreDemoData()" class="py-3 px-3 rounded-xl soft-pill-bg text-[12px] font-bold">
+              샘플 데이터 복구
+            </button>
+          </div>
+          <div id="reset-step2-box" class="hidden p-3.5 rounded-2xl bg-[#FFEBEE] dark:bg-red-950/60 border border-[#F04452]/40">
+            <p class="text-[12px] font-bold text-[#F04452] mb-2">⚠️ 정말 모든 기록을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다. (2차 최종 확인)</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="cancelResetStep()" class="py-2 rounded-xl bg-white dark:bg-[#1A1F27] text-[12px] font-bold">취소</button>
+              <button onclick="confirmFinalReset()" class="py-2 rounded-xl bg-[#F04452] text-white text-[12px] font-extrabold">네, 완전히 초기화합니다</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#191F28]/95 text-white px-4 py-3 rounded-2xl text-[13px] font-semibold shadow-lg hidden items-center gap-2 max-w-[90%]">
+    <span id="toast-msg">저장되었습니다</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mounjaro_care_40mg_final_v1';
+
+    function getTodayLocalStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const TODAY_STR = getTodayLocalStr();
+
+    function getDefaultDemoState() {
+      return {
+        profile: {
+          height: 178,
+          age: 29,
+          gender: 'M',
+          startDate: '2026-04-12',
+          startWeight: 123.7,
+          goalWeight: 75.0
+        },
+        weights: [
+          { id: 'w1', date: '2026-04-12', weight: 123.7, waist: 109.0, belly: 114.0, chest: 116.0, hip: 112.0 },
+          { id: 'w2', date: '2026-05-10', weight: 116.5, waist: 103.5, belly: 108.0, chest: 112.0, hip: 108.5 },
+          { id: 'w3', date: '2026-06-07', weight: 110.2, waist: 98.0, belly: 102.5, chest: 108.0, hip: 105.0 },
+          { id: 'w4', date: '2026-07-05', weight: 104.8, waist: 94.0, belly: 98.0, chest: 105.0, hip: 102.5 },
+          { id: 'w5', date: '2026-08-02', weight: 100.6, waist: 90.5, belly: 94.5, chest: 102.5, hip: 100.5 },
+          { id: 'w6', date: '2026-09-13', weight: 96.0, waist: 87.5, belly: 91.0, chest: 100.5, hip: 98.5 },
+          { id: 'w7', date: '2026-10-25', weight: 94.0, waist: 86.0, belly: 89.5, chest: 99.5, hip: 97.5 },
+          { id: 'w8', date: '2026-11-15', weight: 93.6 },
+          { id: 'w9', date: '2026-11-22', weight: 93.1 },
+          { id: 'w10', date: '2026-11-29', weight: 92.4 },
+          { id: 'w11', date: '2026-12-06', weight: 91.3, waist: 84.2, belly: 87.8, chest: 98.2, hip: 96.4 },
+          { id: 'w12', date: TODAY_STR, weight: 90.1, waist: 83.5, belly: 87.0, chest: 97.8, hip: 96.0 }
+        ],
+        inbody: [
+          { id: 'i1', date: '2026-04-12', weight: 123.7, muscleKg: 39.6, fatPct: 34.2, visceral: 16 },
+          { id: 'i2', date: '2026-06-14', weight: 109.0, muscleKg: 39.1, fatPct: 30.8, visceral: 13 },
+          { id: 'i3', date: '2026-08-16', weight: 98.4, muscleKg: 38.8, fatPct: 27.9, visceral: 11 },
+          { id: 'i4', date: '2026-10-18', weight: 94.3, muscleKg: 38.5, fatPct: 26.1, visceral: 10 },
+          { id: 'i5', date: '2026-12-10', weight: 91.3, muscleKg: 38.4, fatPct: 24.8, visceral: 9 }
+        ],
+        doses: [
+          { id: 'd1', date: addDays(TODAY_STR, -49), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '복부 좌측' },
+          { id: 'd2', date: addDays(TODAY_STR, -42), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '복부 우측' },
+          { id: 'd3', date: addDays(TODAY_STR, -35), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '허벅지 좌측' },
+          { id: 'd4', date: addDays(TODAY_STR, -28), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '허벅지 우측' },
+          { id: 'd5', date: addDays(TODAY_STR, -21), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '복부 좌측' },
+          { id: 'd6', date: addDays(TODAY_STR, -14), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '복부 우측' },
+          { id: 'd7', date: addDays(TODAY_STR, -7), doseMg: 5.0, clicks: 30, primeClicks: 2, site: '허벅지 좌측' },
+          { id: 'd8', date: TODAY_STR, doseMg: 5.0, clicks: 30, primeClicks: 2, site: '복부 좌측' }
+        ],
+        krCounts: {
+          c25: 4,
+          c50: 12
+        },
+        stock: {
+          penCapacity: 50,
+          penQty: 2,
+          activePenOpenDate: TODAY_STR
+        }
+      };
+    }
+
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(dateStr, daysToAdd) {
+      const d = parseDate(dateStr);
+      d.setDate(d.getDate() + daysToAdd);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function diffDays(startStr, endStr) {
+      return Math.round((parseDate(endStr) - parseDate(startStr)) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDateKR(str, withYear = false) {
+      if (!str) return '-';
+      const d = parseDate(str);
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const yy = String(d.getFullYear()).slice(2);
+      return withYear ? `${yy}년 ${d.getMonth() + 1}월 ${d.getDate()}일(${days[d.getDay()]})` : `${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    let appState = loadState();
+    let uiState = {
+      mainMode: 'A',
+      subTabA: 'home',
+      weightPeriod: '1M',
+      weightViewMode: 'graph',
+      circMetric: 'waist'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && Array.isArray(parsed.weights)) return parsed;
+        }
+      } catch (e) {}
+      return getDefaultDemoState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2400);
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-toggle-btn').textContent = isDark ? '☀️' : '🌙';
+      renderAllModeA();
+      renderAllModeB();
+    }
+
+    function getSortedWeights() { return [...appState.weights].sort((a, b) => a.date.localeCompare(b.date)); }
+    function getSortedDoses() { return [...appState.doses].sort((a, b) => a.date.localeCompare(b.date)); }
+    function getSortedInbody() { return [...appState.inbody].sort((a, b) => a.date.localeCompare(b.date)); }
+    function getCurrentWeight() {
+      const s = getSortedWeights();
+      return s.length ? s[s.length - 1].weight : appState.profile.startWeight;
+    }
+
+    function calculateBMI(w, h) {
+      const hm = h / 100;
+      return hm > 0 ? w / (hm * hm) : 0;
+    }
+
+    function getBMICategory(bmi) {
+      if (bmi < 18.5) return { label: '저체중', color: 'bg-[#E8F3FF] text-[#3182F6]' };
+      if (bmi < 23.0) return { label: '정상 체중', color: 'bg-[#E5F8F4] text-[#00B493]' };
+      if (bmi < 25.0) return { label: '비만전단계', color: 'bg-[#FFF5E5] text-[#FF9F00]' };
+      if (bmi < 30.0) return { label: '1단계 비만', color: 'bg-[#FFEBEE] text-[#F04452]' };
+      if (bmi < 35.0) return { label: '2단계 비만', color: 'bg-[#FFEBEE] text-[#F04452]' };
+      return { label: '3단계 고도비만', color: 'bg-[#FFEBEE] text-[#F04452]' };
+    }
+
+    function getCombinedMounjaroTotals(filterType = 'ALL', cutoffDate = '1900-01-01') {
+      const kwikDoses = getSortedDoses().filter(d => d.date >= cutoffDate);
+      const kwikCount = kwikDoses.length;
+      const kwikMg = kwikDoses.reduce((s, d) => s + Number(d.doseMg), 0);
+
+      const kr25 = Number(appState.krCounts?.c25 || 0);
+      const kr50 = Number(appState.krCounts?.c50 || 0);
+      const krCount = kr25 + kr50;
+      const krMg = (kr25 * 2.5) + (kr50 * 5.0);
+
+      if (filterType === 'KWIKPEN') return { count: kwikCount, mg: kwikMg };
+      if (filterType === 'KR_SINGLE') return { count: krCount, mg: krMg };
+      return { count: kwikCount + krCount, mg: kwikMg + krMg };
+    }
+
+    // PK Model (Half-life 5 days)
+    function singleDoseConc(doseMg, dt) {
+      if (dt < 0) return 0;
+      const ke = Math.LN2 / 5.0;
+      const ka = 1.65;
+      return Math.max(0, 1.08 * doseMg * (ka / (ka - ke)) * (Math.exp(-ke * dt) - Math.exp(-ka * dt)));
+    }
+
+    function totalPKOnDate(targetDate) {
+      return getSortedDoses().reduce((sum, d) => {
+        const dt = diffDays(d.date, targetDate);
+        return (dt >= 0 && dt <= 45) ? sum + singleDoseConc(Number(d.doseMg), dt) : sum;
+      }, 0);
+    }
+
+    // Popup Helper
+    function openPointPopup(badge, title, linesHtml) {
+      document.getElementById('popup-badge').textContent = badge;
+      document.getElementById('popup-title').textContent = title;
+      document.getElementById('popup-body').innerHTML = linesHtml;
+      openModal('pointPopupModal');
+    }
+
+    // Navigation
+    function switchMainMode(mode) {
+      uiState.mainMode = mode;
+      const btnA = document.getElementById('tab-mode-A');
+      const btnB = document.getElementById('tab-mode-B');
+      const activeCls = 'py-2.5 px-3 rounded-xl text-[13.5px] font-bold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-[#262D38] text-[#3182F6] shadow-2xs';
+      const inactiveCls = 'py-2.5 px-3 rounded-xl text-[13.5px] font-bold transition-all flex items-center justify-center gap-1.5 text-[#4E5968] dark:text-gray-400';
+      btnA.className = mode === 'A' ? activeCls : inactiveCls;
+      btnB.className = mode === 'B' ? activeCls : inactiveCls;
+      document.getElementById('view-mode-A').classList.toggle('hidden', mode !== 'A');
+      document.getElementById('view-mode-B').classList.toggle('hidden', mode !== 'B');
+      if (mode === 'A') renderAllModeA(); else renderAllModeB();
+    }
+
+    function switchSubTabA(tab) {
+      uiState.subTabA = tab;
+      document.querySelectorAll('.sub-pill-A').forEach(b => {
+        b.className = 'sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-semibold bg-white dark:bg-[#1A1F27] text-[#4E5968] dark:text-gray-300 border border-[#E5E8EB] dark:border-[#2A313D] transition';
+      });
+      const act = document.getElementById(`subA-${tab}`);
+      if (act) act.className = 'sub-pill-A shrink-0 px-3.5 py-2 rounded-full text-[12.5px] font-bold bg-[#191F28] dark:bg-[#3182F6] text-white transition';
+      ['home', 'weight', 'circ', 'inbody', 'pk', 'pace'].forEach(p => {
+        document.getElementById(`panel-A-${p}`).classList.toggle('hidden', p !== tab);
+      });
+      document.getElementById('section-A-profile').classList.toggle('hidden', tab !== 'home');
+      renderAllModeA();
+    }
+
+    function renderAllModeA() {
+      renderProfileSummary();
+      if (uiState.subTabA === 'home') renderHomeOverview();
+      if (uiState.subTabA === 'weight') renderDetailedWeightSection();
+      if (uiState.subTabA === 'circ') renderCircSection();
+      if (uiState.subTabA === 'inbody') renderInbodySection();
+      if (uiState.subTabA === 'pk') renderPKSection();
+      if (uiState.subTabA === 'pace') renderPaceSection();
+    }
+
+    function renderProfileSummary() {
+      const p = appState.profile;
+      const currW = getCurrentWeight();
+      const loss = p.startWeight - currW;
+      const remain = Math.max(0, currW - p.goalWeight);
+      const span = Math.max(0.1, p.startWeight - p.goalWeight);
+      const pct = Math.min(100, Math.max(0, (loss / span) * 100));
+      const bmi = calculateBMI(currW, p.height);
+      const cat = getBMICategory(bmi);
+      const stdW = (p.height / 100) ** 2 * (p.gender === 'M' ? 22 : 21);
+
+      document.getElementById('profile-current-weight').textContent = currW.toFixed(1);
+      document.getElementById('profile-total-loss-pill').textContent = `${loss >= 0 ? '-' : '+'}${Math.abs(loss).toFixed(1)}kg ${loss >= 0 ? '감량' : '증가'}`;
+      document.getElementById('profile-goal-weight').textContent = `${p.goalWeight.toFixed(1)}kg`;
+      document.getElementById('profile-remaining-kg').textContent = `${remain.toFixed(1)}kg`;
+      document.getElementById('profile-progress-pct').textContent = pct.toFixed(1);
+      document.getElementById('profile-progress-bar').style.width = `${pct}%`;
+      document.getElementById('profile-start-weight').textContent = `${p.startWeight.toFixed(1)}kg`;
+      document.getElementById('profile-std-diff').textContent = `${(currW - stdW) >= 0 ? '+' : ''}${(currW - stdW).toFixed(1)}kg`;
+      document.getElementById('profile-height-disp').textContent = p.height;
+      document.getElementById('profile-age-disp').textContent = p.age;
+      document.getElementById('profile-bmi-val').textContent = `${bmi.toFixed(1)} kg/m²`;
+
+      const badge = document.getElementById('bmi-badge');
+      badge.textContent = `BMI ${bmi.toFixed(1)} · ${cat.label}`;
+      badge.className = `px-2 py-0.5 rounded-md text-[11px] font-bold ${cat.color}`;
+      document.getElementById('home-pk-mini').textContent = `${totalPKOnDate(TODAY_STR).toFixed(2)} mg`;
+    }
+
+    function renderHomeOverview() {
+      const weights = getSortedWeights();
+      const doses = getSortedDoses();
+      const currW = getCurrentWeight();
+      const cutoff = addDays(TODAY_STR, -30);
+      const recent = weights.filter(w => w.date >= cutoff);
+      const list = recent.length >= 2 ? recent : weights.slice(-8);
+      const start1M = list.length ? list[0].weight : currW;
+      const loss1M = start1M - currW;
+
+      document.getElementById('home-1m-loss').textContent = `${Math.abs(loss1M).toFixed(1)} kg ${loss1M >= 0 ? '감량' : '증가'}`;
+      document.getElementById('home-1m-start').textContent = `${start1M.toFixed(1)}kg`;
+      document.getElementById('home-1m-curr').textContent = `${currW.toFixed(1)}kg`;
+
+      const tot = getCombinedMounjaroTotals('ALL');
+      document.getElementById('home-mounjaro-cum').textContent = `${tot.mg.toFixed(1)}mg | ${tot.count}회`;
+      document.getElementById('home-mounjaro-avg').textContent = `${tot.count ? (tot.mg / tot.count).toFixed(1) : 0}mg`;
+
+      renderWeightSVGChart('chart-home-weight', list, doses, false);
+
+      const pkNow = totalPKOnDate(TODAY_STR);
+      document.getElementById('home-card-pk-val').innerHTML = `${pkNow.toFixed(2)}<span class="text-[13px] font-semibold ml-0.5">mg</span>`;
+      const lastDose = doses[doses.length - 1];
+      if (lastDose) {
+        const nextD = addDays(lastDose.date, 7);
+        const dday = diffDays(TODAY_STR, nextD);
+        const lbl = dday === 0 ? 'D-Day' : (dday > 0 ? `D-${dday}` : `D+${Math.abs(dday)}`);
+        document.getElementById('home-card-pk-sub').textContent = `다음 주사 ${lbl}`;
+        document.getElementById('home-banner-dday').textContent = lbl;
+        const clicks = Math.round((lastDose.doseMg / 10) * 60);
+        document.getElementById('home-banner-pen-info').textContent = `${formatDateKR(nextD, true)} · ${lastDose.doseMg}mg (${clicks}클릭) 예정`;
+      }
+
+      const wks = Math.max(1, diffDays(appState.profile.startDate, TODAY_STR) / 7);
+      const totalLoss = appState.profile.startWeight - currW;
+      document.getElementById('home-card-pace-val').innerHTML = `${(totalLoss / wks) >= 0 ? '-' : '+'}${Math.abs(totalLoss / wks).toFixed(2)}<span class="text-[13px] font-semibold ml-0.5">kg/주</span>`;
+      document.getElementById('home-card-pace-sub').textContent = `총 ${((totalLoss / appState.profile.startWeight) * 100).toFixed(1)}% 감량 달성`;
+
+      const inb = getSortedInbody();
+      if (inb.length) {
+        const lastI = inb[inb.length - 1];
+        document.getElementById('home-inbody-date').textContent = `최근 ${formatDateKR(lastI.date)}`;
+        document.getElementById('home-inbody-fat').textContent = `${lastI.fatPct.toFixed(1)}%`;
+        document.getElementById('home-inbody-muscle').textContent = `${lastI.muscleKg.toFixed(1)}kg`;
+        document.getElementById('home-inbody-visceral').textContent = `Lv.${lastI.visceral}`;
+      }
+    }
+
+    // Weight Detail & List (1M = All days, 3M+ = Injection days only)
+    function setWeightPeriod(period) {
+      uiState.weightPeriod = period;
+      document.querySelectorAll('.period-btn').forEach(b => {
+        const act = b.dataset.period === period;
+        b.className = act
+          ? 'period-btn flex-1 py-2 rounded-xl text-[12px] font-bold bg-white dark:bg-[#262D38] shadow-2xs transition'
+          : 'period-btn flex-1 py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition';
+      });
+      renderDetailedWeightSection();
+    }
+
+    function toggleWeightViewMode(mode) {
+      uiState.weightViewMode = mode;
+      document.getElementById('btn-weight-view-graph').className = mode === 'graph' ? 'px-3 py-1.5 rounded-lg text-[12px] font-bold bg-white dark:bg-[#262D38] shadow-2xs transition' : 'px-3 py-1.5 rounded-lg text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition';
+      document.getElementById('btn-weight-view-list').className = mode === 'list' ? 'px-3 py-1.5 rounded-lg text-[12px] font-bold bg-white dark:bg-[#262D38] shadow-2xs transition' : 'px-3 py-1.5 rounded-lg text-[12px] font-semibold text-[#4E5968] dark:text-gray-400 transition';
+      document.getElementById('weight-graph-wrapper').classList.toggle('hidden', mode !== 'graph');
+      document.getElementById('weight-list-wrapper').classList.toggle('hidden', mode !== 'list');
+    }
+
+    function renderDetailedWeightSection() {
+      const allW = getSortedWeights();
+      const allD = getSortedDoses();
+      const penFilter = document.getElementById('detail-pen-filter').value;
+
+      let cutoff = '1900-01-01';
+      if (uiState.weightPeriod === '1M') cutoff = addDays(TODAY_STR, -30);
+      else if (uiState.weightPeriod === '3M') cutoff = addDays(TODAY_STR, -90);
+      else if (uiState.weightPeriod === '6M') cutoff = addDays(TODAY_STR, -180);
+      else if (uiState.weightPeriod === '12M') cutoff = addDays(TODAY_STR, -365);
+
+      let filteredW = allW.filter(w => w.date >= cutoff);
+      const noticeEl = document.getElementById('detail-filter-notice');
+
+      if (uiState.weightPeriod === '1M') {
+        noticeEl.textContent = '* 1개월 탭: 입력한 모든 측정일의 체중을 표시합니다.';
+      } else {
+        noticeEl.textContent = '* 3개월 이상 탭: 마운자로 주사 맞은 날의 체중만 필터링해 표시합니다.';
+        const doseDates = new Set(allD.map(d => d.date));
+        const injOnly = filteredW.filter(w => doseDates.has(w.date));
+        if (injOnly.length > 0) filteredW = injOnly;
+      }
+
+      const displayW = filteredW.length ? filteredW : allW;
+      const startW = displayW.length ? displayW[0].weight : appState.profile.startWeight;
+      const currW = getCurrentWeight();
+      const loss = startW - currW;
+      const remain = Math.max(0, currW - appState.profile.goalWeight);
+
+      document.getElementById('detail-date-range').textContent = `${formatDateKR(displayW[0]?.date, true)} ~ ${formatDateKR(displayW[displayW.length - 1]?.date, true)}`;
+      document.getElementById('detail-goal-kg').textContent = `${appState.profile.goalWeight.toFixed(1)}kg`;
+      document.getElementById('detail-remain-kg').textContent = `${remain.toFixed(1)}kg`;
+      document.getElementById('detail-period-loss').textContent = `${Math.abs(loss).toFixed(1)} kg ${loss >= 0 ? '감량' : '증가'}`;
+      document.getElementById('detail-period-start').textContent = `${startW.toFixed(1)}kg`;
+      document.getElementById('detail-period-curr').textContent = `${currW.toFixed(1)}kg`;
+
+      const tot = getCombinedMounjaroTotals(penFilter, uiState.weightPeriod === 'ALL' ? '1900-01-01' : cutoff);
+      document.getElementById('detail-inj-cum').textContent = `${tot.mg.toFixed(1)}mg | ${tot.count}회`;
+      document.getElementById('detail-inj-avg').textContent = `${tot.count ? (tot.mg / tot.count).toFixed(1) : 0}mg`;
+
+      renderWeightSVGChart('chart-detail-weight', displayW, allD, true);
+
+      const listWrap = document.getElementById('weight-list-wrapper');
+      const rev = [...displayW].reverse();
+      listWrap.innerHTML = rev.map((item, idx) => {
+        const prev = rev[idx + 1];
+        const diff = prev ? item.weight - prev.weight : 0;
+        const dose = allD.find(d => d.date === item.date);
+        const circSummary = [
+          item.waist ? `허리 ${item.waist}` : '',
+          item.belly ? `복부 ${item.belly}` : '',
+          item.chest ? `가슴 ${item.chest}` : '',
+          item.hip ? `엉덩이 ${item.hip}` : ''
+        ].filter(Boolean).join(' · ');
+
+        return `
+          <div class="p-3.5 rounded-2xl sub-box flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[13px] font-bold tabular-nums">${formatDateKR(item.date, true)}</span>
+                ${dose ? `<span class="px-2 py-0.5 rounded-md bg-[#F0EEFF] dark:bg-purple-950/60 text-[#6B5CE7] text-[10px] font-bold">💉 40mg퀵펜 ${dose.doseMg}mg</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-1 text-[12px] tabular-nums">
+                <strong class="text-[15px]">${item.weight.toFixed(1)}kg</strong>
+                ${prev ? `<span class="font-bold ${diff <= 0 ? 'text-[#00B493]' : 'text-[#F04452]'}">${diff > 0 ? '+' : ''}${diff.toFixed(1)}kg</span>` : ''}
+                <span class="text-[#8B95A1]">· BMI ${calculateBMI(item.weight, appState.profile.height).toFixed(1)}</span>
+              </div>
+              ${circSummary ? `<div class="text-[11px] text-[#3182F6] mt-0.5 tabular-nums">📏 ${circSummary}cm</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="editWeightRecord('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] text-[11px] font-bold">수정</button>
+              <button onclick="deleteWeightRecord('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#FFEBEE] dark:bg-red-950/50 text-[#F04452] text-[11px] font-bold">삭제</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Slim 1.5px Weight SVG Chart + Solid Goal Line + Clickable Popup
+    function renderWeightSVGChart(containerId, ptsData, doses, interactive) {
+      const container = document.getElementById(containerId);
+      if (!container || !ptsData.length) return;
+
+      const W = 440, H = interactive ? 235 : 185;
+      const padL = 42, padR = 16, padT = 16, padB = 26;
+      const cW = W - padL - padR, cH = H - padT - padB;
+      const goalW = Number(appState.profile.goalWeight);
+
+      const vals = [...ptsData.map(p => p.weight), goalW];
+      let minV = Math.floor(Math.min(...vals) - 1);
+      let maxV = Math.ceil(Math.max(...vals) + 1);
+      if (maxV - minV < 3) { maxV += 1.5; minV -= 1.5; }
+
+      const getX = (i) => padL + (ptsData.length === 1 ? cW / 2 : (i / (ptsData.length - 1)) * cW);
+      const getY = (v) => padT + cH - ((v - minV) / (maxV - minV)) * cH;
+
+      let grid = '';
+      for (let s = 0; s <= 4; s++) {
+        const v = minV + ((maxV - minV) * s) / 4;
+        const y = getY(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E5E8EB" stroke-opacity="0.6" stroke-width="0.8"/>
+                 <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#8B95A1">${v.toFixed(1)}</text>`;
+      }
+
+      // Solid Goal Weight Line
+      const goalY = getY(goalW);
+      const goalLine = `
+        <line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#00B493" stroke-width="1.4"/>
+        <text x="${W - padR - 2}" y="${goalY - 4}" text-anchor="end" font-size="9" font-weight="700" fill="#00B493">목표 ${goalW.toFixed(1)}kg</text>
+      `;
+
+      const coords = ptsData.map((p, i) => ({ x: getX(i), y: getY(p.weight), d: p }));
+      const lineD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+
+      const labelIdx = new Set([0, Math.floor((coords.length - 1) * 0.5), coords.length - 1]);
+      let xLbls = '';
+      labelIdx.forEach(i => {
+        if (coords[i]) xLbls += `<text x="${coords[i].x}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8B95A1">${formatDateKR(coords[i].d.date)}</text>`;
+      });
+
+      let dots = '';
+      coords.forEach(c => {
+        const dose = doses.find(item => item.date === c.d.date);
+        const r = dose ? 4.3 : 2.6;
+        const fill = dose ? '#6B5CE7' : '#3182F6';
+        const ring = dose ? `<circle cx="${c.x}" cy="${c.y}" r="7.5" fill="#6B5CE7" fill-opacity="0.18" pointer-events="none"/>` : '';
+        dots += `
+          ${ring}
+          <circle cx="${c.x}" cy="${c.y}" r="10" fill="transparent" style="cursor:pointer" onclick="popupWeightPoint('${c.d.id}')"/>
+          <circle cx="${c.x}" cy="${c.y}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="1.2" pointer-events="none"/>
+        `;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible">
+          ${grid}
+          ${goalLine}
+          <path d="${lineD}" fill="none" stroke="#3182F6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${xLbls}
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function popupWeightPoint(id) {
+      const w = appState.weights.find(item => item.id === id);
+      if (!w) return;
+      const dose = appState.doses.find(d => d.date === w.date);
+      const bmi = calculateBMI(w.weight, appState.profile.height);
+      const circs = [
+        w.waist ? `허리 ${w.waist}cm` : '',
+        w.belly ? `복부 ${w.belly}cm` : '',
+        w.chest ? `가슴 ${w.chest}cm` : '',
+        w.hip ? `엉덩이 ${w.hip}cm` : ''
+      ].filter(Boolean).join(' / ');
+
+      openPointPopup(
+        dose ? '💉 마운자로 투약일 기록' : '⚖️ 체중 측정 기록',
+        formatDateKR(w.date, true),
+        `
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>측정 체중</span><strong class="text-[#3182F6] text-[16px]">${w.weight.toFixed(1)} kg</strong></div>
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>당시 BMI</span><strong>${bmi.toFixed(1)} kg/m²</strong></div>
+          ${dose ? `<div class="p-3 rounded-xl bg-[#F0EEFF] dark:bg-purple-950/50 text-[#6B5CE7] flex justify-between"><span>40mg 퀵펜 투약</span><strong>${dose.doseMg}mg (${dose.clicks}클릭)</strong></div>` : ''}
+          ${circs ? `<div class="p-3 rounded-xl soft-pill-bg text-[12px]">📏 ${circs}</div>` : ''}
+        `
+      );
+    }
+
+    // Body Circumference Section & Guide Illustration
+    function getCircGuideSVG() {
+      return `
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 130 165" class="w-28 h-36 shrink-0">
+            <circle cx="65" cy="20" r="12" fill="#E8F3FF" stroke="#3182F6" stroke-width="1.4"/>
+            <path d="M44 40 Q65 35 86 40 L92 85 L85 152 L70 152 L65 102 L60 152 L45 152 L38 85 Z" fill="#F2F4F6" stroke="#8B95A1" stroke-width="1.3"/>
+            <line x1="39" y1="56" x2="91" y2="56" stroke="#3182F6" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="65" y="53" text-anchor="middle" font-size="8" font-weight="800" fill="#3182F6">① 가슴 (겨드랑이 아래)</text>
+            <line x1="42" y1="73" x2="88" y2="73" stroke="#00B493" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="65" y="70" text-anchor="middle" font-size="8" font-weight="800" fill="#00B493">② 허리 (가장 얇은 곳)</text>
+            <line x1="39" y1="87" x2="91" y2="87" stroke="#FF9F00" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="65" y="84" text-anchor="middle" font-size="8" font-weight="800" fill="#FF9F00">③ 복부 (배꼽 수평선)</text>
+            <line x1="38" y1="103" x2="92" y2="103" stroke="#6B5CE7" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="65" y="113" text-anchor="middle" font-size="8" font-weight="800" fill="#6B5CE7">④ 엉덩이 (가장 넓은 곳)</text>
+          </svg>
+          <div class="text-[11.5px] text-[#4E5968] dark:text-gray-300 space-y-1.5 leading-snug">
+            <div><strong class="text-[#3182F6]">① 가슴:</strong> 양팔을 내린 상태에서 유두선 수평 둘레</div>
+            <div><strong class="text-[#00B493]">② 허리:</strong> 갈비뼈 아래~골반 위 가장 잘록한 부위</div>
+            <div><strong class="text-[#FF9F00]">③ 복부:</strong> 배꼽을 지나는 수평선 기준 (아랫배 포함)</div>
+            <div><strong class="text-[#6B5CE7]">④ 엉덩이:</strong> 측면에서 보았을 때 가장 돌출된 부위</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCircGuide(targetId) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      el.classList.toggle('hidden');
+      const slot = el.querySelector('div');
+      if (slot && !slot.innerHTML.trim()) slot.innerHTML = getCircGuideSVG();
+    }
+
+    function setCircMetric(m) {
+      uiState.circMetric = m;
+      document.querySelectorAll('.circ-metric-btn').forEach(b => {
+        const act = b.dataset.metric === m;
+        b.className = act
+          ? 'circ-metric-btn py-2 rounded-xl text-[12px] font-bold bg-white dark:bg-[#262D38] text-[#3182F6] shadow-2xs'
+          : 'circ-metric-btn py-2 rounded-xl text-[12px] font-semibold text-[#4E5968] dark:text-gray-400';
+      });
+      renderCircSection();
+    }
+
+    function renderCircSection() {
+      const list = getSortedWeights().filter(w => w.waist || w.belly || w.chest || w.hip);
+      const first = list[0] || {};
+      const latest = list[list.length - 1] || {};
+
+      ['waist', 'belly', 'chest', 'hip'].forEach(k => {
+        const vEl = document.getElementById(`circ-latest-${k}`);
+        const dEl = document.getElementById(`circ-diff-${k}`);
+        if (latest[k]) {
+          vEl.textContent = `${Number(latest[k]).toFixed(1)}cm`;
+          const diff = first[k] ? Number(latest[k]) - Number(first[k]) : 0;
+          dEl.textContent = `${diff > 0 ? '+' : ''}${diff.toFixed(1)}cm`;
+        } else {
+          vEl.textContent = '-';
+          dEl.textContent = '-';
+        }
+      });
+
+      const metricList = list.filter(w => w[uiState.circMetric]);
+      const container = document.getElementById('chart-circ');
+      if (!metricList.length) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-[13px] text-[#8B95A1]">해당 둘레 기록이 없습니다. 체중 기록 시 함께 입력해보세요.</div>`;
+      } else {
+        const W = 440, H = 210, padL = 42, padR = 16, padT = 18, padB = 26;
+        const cW = W - padL - padR, cH = H - padT - padB;
+        const vals = metricList.map(d => Number(d[uiState.circMetric]));
+        const minV = Math.floor(Math.min(...vals) - 1.5);
+        const maxV = Math.ceil(Math.max(...vals) + 1.5);
+        const getX = (i) => padL + (metricList.length === 1 ? cW / 2 : (i / (metricList.length - 1)) * cW);
+        const getY = (v) => padT + cH - ((v - minV) / (maxV - minV || 1)) * cH;
+
+        const pts = metricList.map((d, i) => ({ x: getX(i), y: getY(Number(d[uiState.circMetric])), d }));
+        const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#E5E8EB" stroke-opacity="0.6" stroke-width="0.8"/>
+            <line x1="${padL}" y1="${padT + cH / 2}" x2="${W - padR}" y2="${padT + cH / 2}" stroke="#E5E8EB" stroke-opacity="0.6" stroke-width="0.8"/>
+            <line x1="${padL}" y1="${padT + cH}" x2="${W - padR}" y2="${padT + cH}" stroke="#E5E8EB" stroke-opacity="0.6" stroke-width="0.8"/>
+            <text x="${padL - 6}" y="${padT + 3}" text-anchor="end" font-size="9.5" fill="#8B95A1">${maxV}</text>
+            <text x="${padL - 6}" y="${padT + cH + 3}" text-anchor="end" font-size="9.5" fill="#8B95A1">${minV}</text>
+            <path d="${pathD}" fill="none" stroke="#00B493" stroke-width="1.5"/>
+            ${pts.map(p => `
+              <circle cx="${p.x}" cy="${p.y}" r="10" fill="transparent" style="cursor:pointer" onclick="popupWeightPoint('${p.d.id}')"/>
+              <circle cx="${p.x}" cy="${p.y}" r="3" fill="#00B493" stroke="#FFF" stroke-width="1.2" pointer-events="none"/>
+              <text x="${p.x}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8B95A1">${formatDateKR(p.d.date)}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      document.getElementById('circ-history-list').innerHTML = [...list].reverse().map(item => `
+        <div onclick="popupWeightPoint('${item.id}')" class="p-3 rounded-2xl sub-box flex items-center justify-between cursor-pointer text-[12px] tabular-nums">
+          <strong class="text-[13px]">${formatDateKR(item.date, true)}</strong>
+          <span class="text-[#4E5968] dark:text-gray-300">허리 ${item.waist || '-'} · 복부 ${item.belly || '-'} · 가슴 ${item.chest || '-'} · 엉덩이 ${item.hip || '-'}cm</span>
+        </div>
+      `).join('');
+    }
+
+    // InBody Unified 3-Line Graph (Weight + Skeletal Muscle + Body Fat %)
+    function renderInbodySection() {
+      const list = getSortedInbody();
+      if (list.length) {
+        const f = list[0], l = list[list.length - 1];
+        document.getElementById('inbody-latest-weight').textContent = `${l.weight.toFixed(1)}kg`;
+        document.getElementById('inbody-diff-weight').textContent = `${(l.weight - f.weight) > 0 ? '+' : ''}${(l.weight - f.weight).toFixed(1)}kg`;
+        document.getElementById('inbody-latest-muscle').textContent = `${l.muscleKg.toFixed(1)}kg`;
+        document.getElementById('inbody-diff-muscle').textContent = `${(l.muscleKg - f.muscleKg) > 0 ? '+' : ''}${(l.muscleKg - f.muscleKg).toFixed(1)}kg`;
+        document.getElementById('inbody-latest-fat').textContent = `${l.fatPct.toFixed(1)}%`;
+        document.getElementById('inbody-diff-fat').textContent = `${(l.fatPct - f.fatPct) > 0 ? '+' : ''}${(l.fatPct - f.fatPct).toFixed(1)}%p`;
+      }
+
+      const container = document.getElementById('chart-inbody');
+      if (!list.length) {
+        container.innerHTML = `<div class="h-full flex items-center justify-center text-[13px] text-[#8B95A1]">인바디 수치를 입력해주세요.</div>`;
+      } else {
+        const W = 440, H = 235, padL = 36, padR = 20, padT = 18, padB = 26;
+        const cW = W - padL - padR, cH = H - padT - padB;
+        const getX = (i) => padL + (list.length === 1 ? cW / 2 : (i / (list.length - 1)) * cW);
+
+        // Normalize each of the 3 series into upper/middle/lower visual bands so 3 lines never awkwardly collide
+        const normY = (val, minVal, maxVal, bandTop, bandBottom) => {
+          const ratio = (val - minVal) / (maxVal - minVal || 1);
+          return bandBottom - ratio * (bandBottom - bandTop);
+        };
+
+        const wVals = list.map(d => d.weight);
+        const mVals = list.map(d => d.muscleKg);
+        const fVals = list.map(d => d.fatPct);
+
+        const wPts = list.map((d, i) => ({ x: getX(i), y: normY(d.weight, Math.min(...wVals) - 2, Math.max(...wVals) + 2, padT, padT + cH * 0.34), d }));
+        const mPts = list.map((d, i) => ({ x: getX(i), y: normY(d.muscleKg, Math.min(...mVals) - 1, Math.max(...mVals) + 1, padT + cH * 0.36, padT + cH * 0.66), d }));
+        const fPts = list.map((d, i) => ({ x: getX(i), y: normY(d.fatPct, Math.min(...fVals) - 2, Math.max(...fVals) + 2, padT + cH * 0.68, padT + cH), d }));
+
+        const toPath = (arr) => arr.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
+            <line x1="${padL}" y1="${padT + cH * 0.35}" x2="${W - padR}" y2="${padT + cH * 0.35}" stroke="#E5E8EB" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+            <line x1="${padL}" y1="${padT + cH * 0.67}" x2="${W - padR}" y2="${padT + cH * 0.67}" stroke="#E5E8EB" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+            <line x1="${padL}" y1="${padT + cH}" x2="${W - padR}" y2="${padT + cH}" stroke="#E5E8EB" stroke-opacity="0.7"/>
+
+            <path d="${toPath(wPts)}" fill="none" stroke="#3182F6" stroke-width="1.5"/>
+            <path d="${toPath(mPts)}" fill="none" stroke="#00B493" stroke-width="1.5"/>
+            <path d="${toPath(fPts)}" fill="none" stroke="#FF9F00" stroke-width="1.5"/>
+
+            ${list.map((d, i) => `
+              <line x1="${getX(i)}" y1="${padT}" x2="${getX(i)}" y2="${padT + cH}" stroke="#E5E8EB" stroke-opacity="0.35"/>
+              <circle cx="${wPts[i].x}" cy="${wPts[i].y}" r="3" fill="#3182F6" stroke="#FFF" stroke-width="1"/>
+              <circle cx="${mPts[i].x}" cy="${mPts[i].y}" r="3" fill="#00B493" stroke="#FFF" stroke-width="1"/>
+              <circle cx="${fPts[i].x}" cy="${fPts[i].y}" r="3" fill="#FF9F00" stroke="#FFF" stroke-width="1"/>
+              <rect x="${getX(i) - 16}" y="${padT}" width="32" height="${cH}" fill="transparent" style="cursor:pointer" onclick="popupInbodyPoint('${d.id}')"/>
+              <text x="${getX(i)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8B95A1">${formatDateKR(d.date)}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      document.getElementById('inbody-history-list').innerHTML = [...list].reverse().map(item => `
+        <div onclick="popupInbodyPoint('${item.id}')" class="p-3.5 rounded-2xl sub-box flex items-center justify-between cursor-pointer">
+          <div>
+            <div class="text-[13px] font-bold tabular-nums">${formatDateKR(item.date, true)} · ${item.weight.toFixed(1)}kg</div>
+            <div class="text-[11.5px] text-[#4E5968] dark:text-gray-300 mt-0.5 tabular-nums">
+              골격근 <strong class="text-[#00B493]">${item.muscleKg}kg</strong> · 체지방 <strong class="text-[#FF9F00]">${item.fatPct}%</strong> · 내장지방 <strong>Lv.${item.visceral}</strong>
+            </div>
+          </div>
+          <button onclick="event.stopPropagation(); deleteInbodyRecord('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#FFEBEE] text-[#F04452] text-[11px] font-bold">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    function popupInbodyPoint(id) {
+      const item = appState.inbody.find(i => i.id === id);
+      if (!item) return;
+      const bmi = calculateBMI(item.weight, appState.profile.height);
+      openPointPopup(
+        '📊 인바디 측정 결과',
+        formatDateKR(item.date, true),
+        `
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>체중 / BMI</span><strong class="text-[#3182F6]">${item.weight.toFixed(1)}kg (${bmi.toFixed(1)})</strong></div>
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>골격근량</span><strong class="text-[#00B493]">${item.muscleKg.toFixed(1)} kg</strong></div>
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>체지방률</span><strong class="text-[#FF9F00]">${item.fatPct.toFixed(1)} %</strong></div>
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>내장지방 레벨</span><strong>Lv.${item.visceral}</strong></div>
+        `
+      );
+    }
+
+    // PK Concentration Section (Slim 1.5px + Point Click Popup)
+    function togglePkGuide() {
+      document.getElementById('pk-guide-body').classList.toggle('hidden');
+      document.getElementById('pk-guide-chevron').classList.toggle('rotate-180');
+    }
+
+    function renderPKSection() {
+      const doses = getSortedDoses();
+      const todayConc = totalPKOnDate(TODAY_STR);
+      document.getElementById('pk-ref-date').textContent = `${formatDateKR(TODAY_STR, true)} 기준`;
+      document.getElementById('pk-current-mg').textContent = todayConc.toFixed(2);
+
+      const lastDose = doses[doses.length - 1];
+      let nextDoseDate = addDays(TODAY_STR, 7);
+      if (lastDose) {
+        document.getElementById('pk-last-inj-date').textContent = formatDateKR(lastDose.date, true);
+        nextDoseDate = addDays(lastDose.date, 7);
+        const dday = diffDays(TODAY_STR, nextDoseDate);
+        document.getElementById('pk-next-inj-dday').textContent = dday > 0 ? `${dday}일 뒤` : (dday === 0 ? '오늘 예정' : `${Math.abs(dday)}일 지남`);
+      }
+
+      const startWin = addDays(TODAY_STR, -28);
+      const totalDays = 42;
+      const samples = [];
+      for (let i = 0; i <= totalDays; i++) {
+        const dStr = addDays(startWin, i);
+        samples.push({ date: dStr, conc: totalPKOnDate(dStr), idx: i });
+      }
+
+      const maxConc = Math.max(8.5, Math.ceil(Math.max(...samples.map(s => s.conc)) + 1));
+      const W = 440, H = 230, padL = 38, padR = 16, padT = 18, padB = 26;
+      const cW = W - padL - padR, cH = H - padT - padB;
+      const getX = (i) => padL + (i / totalDays) * cW;
+      const getY = (v) => padT + cH - (v / maxConc) * cH;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxConc * g) / 4;
+        const y = getY(val);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E5E8EB" stroke-opacity="0.6" stroke-width="0.8"/>
+                 <text x="${padL - 5}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#8B95A1">${val.toFixed(2)}</text>`;
+      }
+
+      const pts = samples.map(s => ({ x: getX(s.idx), y: getY(s.conc), date: s.date, conc: s.conc }));
+      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+
+      let xAxis = '';
+      [0, 14, 28, 42].forEach(i => {
+        if (pts[i]) xAxis += `<text x="${pts[i].x}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8B95A1">${formatDateKR(pts[i].date)}</text>`;
+      });
+
+      let markers = '';
+      pts.forEach(p => {
+        const dose = doses.find(d => d.date === p.date);
+        const isToday = p.date === TODAY_STR;
+        const isNext = p.date === nextDoseDate;
+        markers += `<rect x="${p.x - 5}" y="${padT}" width="10" height="${cH}" fill="transparent" style="cursor:pointer" onclick="popupPKPoint('${p.date}', ${p.conc.toFixed(2)})"/>`;
+        if (dose) markers += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#6B5CE7" stroke="#FFF" stroke-width="1.5" pointer-events="none"/>`;
+        if (isToday) markers += `<circle cx="${p.x}" cy="${p.y}" r="5.2" fill="#FF9F00" stroke="#FFF" stroke-width="1.5" pointer-events="none"/>`;
+        if (isNext) markers += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FFFFFF" stroke="#6B5CE7" stroke-width="2" pointer-events="none"/>`;
+      });
+
+      document.getElementById('chart-pk-curve').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
+          ${grid}
+          ${xAxis}
+          <path d="${lineD}" fill="none" stroke="#6B5CE7" stroke-width="1.5" stroke-linejoin="round"/>
+          ${markers}
+        </svg>
+      `;
+    }
+
+    function popupPKPoint(dateStr, conc) {
+      const dose = appState.doses.find(d => d.date === dateStr);
+      openPointPopup(
+        '💊 혈중 약물 농도 추정',
+        formatDateKR(dateStr, true),
+        `
+          <div class="p-3 rounded-xl soft-pill-bg flex justify-between"><span>추정 잔존 농도</span><strong class="text-[#6B5CE7] text-[16px]">${conc} mg</strong></div>
+          ${dose ? `<div class="p-3 rounded-xl bg-[#F0EEFF] dark:bg-purple-950/50 text-[#6B5CE7] flex justify-between"><span>당일 투약 기록</span><strong>${dose.doseMg}mg (${dose.clicks}클릭)</strong></div>` : '<div class="text-[12px] text-[#8B95A1] px-1">터제파타이드 반감기(5일) 기준 누적 농도입니다.</div>'}
+        `
+      );
+    }
+
+    // Weight Loss Pace Section (Slim 1.5px + Goal Solid Line + Clickable Dots)
+    function renderPaceSection() {
+      const p = appState.profile;
+      const weights = getSortedWeights();
+      const currW = getCurrentWeight();
+      const totalLoss = p.startWeight - currW;
+      const remainKg = Math.max(0, currW - p.goalWeight);
+      const lossPct = (totalLoss / p.startWeight) * 100;
+
+      const tot = getCombinedMounjaroTotals('ALL');
+      const totalWeeks = Math.max(1, diffDays(p.startDate, TODAY_STR) / 7);
+      const perWeek = totalLoss / totalWeeks;
+      const perShot = tot.count > 0 ? totalLoss / tot.count : 0;
+
+      document.getElementById('pace-goal-kg').textContent = `${p.goalWeight.toFixed(1)}kg`;
+      document.getElementById('pace-remain-kg').textContent = `${remainKg.toFixed(1)}kg`;
+      document.getElementById('pace-start-kg').textContent = p.startWeight.toFixed(1);
+      document.getElementById('pace-curr-kg').textContent = `${currW.toFixed(1)}kg`;
+      document.getElementById('pace-loss-badge').textContent = `-${totalLoss.toFixed(1)}kg (${lossPct.toFixed(1)}% 감량)`;
+      document.getElementById('pace-mounjaro-badge').textContent = `마운자로 ${tot.count}회 / 평균 ${tot.count ? (tot.mg / tot.count).toFixed(1) : 0}mg`;
+      document.getElementById('pace-per-week').textContent = `${perWeek.toFixed(2)}kg`;
+      document.getElementById('pace-per-shot').textContent = `${perShot.toFixed(2)}kg`;
+
+      if (perWeek > 0.05 && remainKg > 0) {
+        const wksNeed = Math.ceil(remainKg / perWeek);
+        document.getElementById('pace-eta-date').textContent = `${addDays(TODAY_STR, wksNeed * 7).replace(/-/g, '.')} (약 ${wksNeed}주 뒤)`;
+      } else {
+        document.getElementById('pace-eta-date').textContent = remainKg === 0 ? '🎉 목표 달성!' : '데이터 누적 중';
+      }
+
+      const W = 440, H = 235, padL = 44, padR = 16, padT = 16, padB = 26;
+      const cW = W - padL - padR, cH = H - padT - padB;
+      const maxWks = Math.max(1, Math.ceil(totalWeeks));
+      const minY = Math.floor(Math.min(currW, p.goalWeight) - 2);
+      const maxY = Math.ceil(p.startWeight + 2);
+      const getX = (wk) => padL + (wk / maxWks) * cW;
+      const getY = (kg) => padT + cH - ((kg - minY) / (maxY - minY || 1)) * cH;
+
+      let grid = '';
+      for (let g = 0; g <= 4; g++) {
+        const kg = minY + ((maxY - minY) * g) / 4;
+        const y = getY(kg);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E5E8EB" stroke-opacity="0.6" stroke-width="0.8"/>
+                 <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="#8B95A1">${Math.round(kg)}kg</text>`;
+      }
+
+      const goalY = getY(p.goalWeight);
+      const goalLine = `<line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#00B493" stroke-width="1.4"/>`;
+      const predEnd = p.startWeight * Math.max(0.75, 1 - 0.0042 * maxWks);
+      const predLine = `<line x1="${getX(0)}" y1="${getY(p.startWeight)}" x2="${getX(maxWks)}" y2="${getY(predEnd)}" stroke="#8B95A1" stroke-width="1.3" stroke-dasharray="4 4"/>`;
+
+      const pts = weights.map(w => {
+        const wk = Math.max(0, diffDays(p.startDate, w.date) / 7);
+        return { x: getX(wk), y: getY(w.weight), d: w, wk: Math.round(wk) };
+      });
+      const lineD = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(' ');
+
+      document.getElementById('chart-pace-curve').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
+          ${grid}
+          ${goalLine}
+          ${predLine}
+          <path d="${lineD}" fill="none" stroke="#6B5CE7" stroke-width="1.5"/>
+          ${pts.map(pt => `
+            <circle cx="${pt.x}" cy="${pt.y}" r="9" fill="transparent" style="cursor:pointer" onclick="popupWeightPoint('${pt.d.id}')"/>
+            <circle cx="${pt.x}" cy="${pt.y}" r="2.8" fill="#6B5CE7" stroke="#FFF" stroke-width="1" pointer-events="none"/>
+          `).join('')}
+          <text x="${padL}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8B95A1">0주</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#8B95A1">${maxWks}주</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // MODE B: 40MG KWIKPEN & KOREAN MOUNJARO SIMPLE COUNT
+    // =========================================================================
+    function renderAllModeB() {
+      const doses = getSortedDoses();
+      const lastDose = doses[doses.length - 1];
+      const lastDate = lastDose ? lastDose.date : TODAY_STR;
+      const lastMg = lastDose ? Number(lastDose.doseMg) : 5.0;
+      const lastClicks = lastDose ? Number(lastDose.clicks) : 30;
+      const lastSite = lastDose ? lastDose.site : '복부 좌측';
+
+      const nextDate = addDays(lastDate, 7);
+      const dday = diffDays(TODAY_STR, nextDate);
+      const elapsed = Math.min(7, Math.max(0, diffDays(lastDate, TODAY_STR)));
+      const pct = Math.round((elapsed / 7) * 100);
+
+      const sites = ['복부 좌측', '복부 우측', '허벅지 좌측', '허벅지 우측', '팔 좌측', '팔 우측'];
+      const sIdx = sites.indexOf(lastSite);
+      const nextSite = sIdx >= 0 ? sites[(sIdx + 1) % sites.length] : '복부 우측';
+
+      document.getElementById('pen-next-dday-badge').textContent = dday === 0 ? 'D-Day (오늘)' : (dday > 0 ? `D-${dday}` : `D+${Math.abs(dday)} 경과`);
+      document.getElementById('pen-last-dose-mg').textContent = `${lastMg.toFixed(1)}mg (${lastClicks}클릭)`;
+      document.getElementById('pen-last-dose-meta').innerHTML = `${formatDateKR(lastDate, true)}<br/>부위: ${lastSite}`;
+
+      document.getElementById('pen-today-guide-mg').textContent = `${lastMg.toFixed(1)}mg (${lastClicks}클릭)`;
+      document.getElementById('pen-today-guide-meta').innerHTML = `예정일: ${formatDateKR(nextDate)}<br/>권장부위: <strong>${nextSite}</strong>`;
+
+      document.getElementById('pen-cycle-pct').textContent = `${pct}% 경과`;
+      document.getElementById('pen-cycle-bar').style.width = `${Math.max(4, pct)}%`;
+
+      // Active 40mg Pen Remaining (40mg regular / 50mg with golden dose)
+      const openDate = appState.stock?.activePenOpenDate || TODAY_STR;
+      const activeDoses = doses.filter(d => d.date >= openDate);
+      const usedMg = activeDoses.reduce((s, d) => s + Number(d.doseMg), 0);
+      const usedClicks = activeDoses.reduce((s, d) => s + Number(d.clicks || 0), 0);
+
+      const rem40 = Math.max(0, 40 - usedMg);
+      const rem50 = Math.max(0, 50 - usedMg);
+      const expDday = Math.max(0, diffDays(TODAY_STR, addDays(openDate, 30)));
+
+      document.getElementById('active-pen-round-badge').textContent = `${activeDoses.length}회 사용됨`;
+      document.getElementById('active-pen-expiry-text').textContent = `개봉 후 30일 권장기한까지 D-${expDday} 남음`;
+      document.getElementById('active-pen-used-disp').textContent = `${usedMg.toFixed(1)}mg (${usedClicks}클릭)`;
+      document.getElementById('active-pen-progress-bar').style.width = `${Math.min(100, Math.max(0, (rem50 / 50) * 100))}%`;
+      document.getElementById('active-pen-rem-40').textContent = `${rem40.toFixed(1)}mg (${Math.floor(rem40 / lastMg)}회)`;
+      document.getElementById('active-pen-rem-50').textContent = `${rem50.toFixed(1)}mg (${Math.floor(rem50 / lastMg)}회)`;
+
+      // Stock Depletion Date & (N주 분량) based on Last Dose
+      const cap = Number(appState.stock?.penCapacity || 50);
+      const qty = Number(appState.stock?.penQty || 1);
+      document.getElementById('inp-stock-pen-cap').value = cap;
+      document.getElementById('inp-stock-pen-qty').value = qty;
+      document.getElementById('stock-ref-dose').textContent = `${lastMg.toFixed(1)}mg`;
+
+      const activeRemForCap = Math.max(0, cap - usedMg);
+      const unopenedTotalMg = Math.max(0, qty - 1) * cap;
+      const totalRemMg = activeRemForCap + unopenedTotalMg;
+      const totalWeeksLeft = lastMg > 0 ? Math.floor(totalRemMg / lastMg) : 0;
+      const depleteDate = addDays(TODAY_STR, totalWeeksLeft * 7);
+
+      document.getElementById('stock-deplete-result').textContent = `${depleteDate.replace(/-/g, '.')} (${totalWeeksLeft}주 분량)`;
+      document.getElementById('stock-deplete-sub').textContent = `현재 펜 잔여 ${activeRemForCap.toFixed(1)}mg + 미개봉 ${Math.max(0, qty - 1)}펜(${unopenedTotalMg}mg) = 총 ${totalRemMg.toFixed(1)}mg 남음`;
+
+      // Korean Mounjaro Simple Counts
+      const c25 = Number(appState.krCounts?.c25 || 0);
+      const c50 = Number(appState.krCounts?.c50 || 0);
+      document.getElementById('inp-kr-25-count').value = c25;
+      document.getElementById('inp-kr-50-count').value = c50;
+      document.getElementById('kr-pen-total-badge').textContent = `${c25 + c50}회 · ${(c25 * 2.5 + c50 * 5.0).toFixed(1)}mg`;
+
+      // History Chart & List
+      document.getElementById('dose-log-count-label').textContent = `40mg 퀵펜 ${doses.length}건`;
+      renderDoseHistoryChart(doses.slice(-12));
+      document.getElementById('dose-history-list').innerHTML = [...doses].reverse().map((d, idx) => `
+        <div class="p-3.5 rounded-2xl sub-box flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold text-[#8B95A1] tabular-nums">#${doses.length - idx}</span>
+              <strong class="text-[13px] tabular-nums">${formatDateKR(d.date, true)}</strong>
+              <span class="px-2 py-0.5 rounded-md bg-[#F0EEFF] dark:bg-purple-950/60 text-[#6B5CE7] text-[10px] font-bold">40mg 퀵펜</span>
+            </div>
+            <div class="text-[12.5px] font-bold text-[#3182F6] mt-0.5 tabular-nums">
+              ${d.doseMg}mg (${d.clicks}클릭 · 공기빼기 ${d.primeClicks || 0}클릭) · <span class="text-[#4E5968] dark:text-gray-300 font-semibold">${d.site}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="editDoseRecord('${d.id}')" class="px-2 py-1 rounded-lg bg-white dark:bg-[#1A1F27] border border-[#E5E8EB] dark:border-[#2A313D] text-[11px] font-bold">수정</button>
+            <button onclick="deleteDoseRecord('${d.id}')" class="px-2 py-1 rounded-lg bg-[#FFEBEE] text-[#F04452] text-[11px] font-bold">삭제</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateStockInputs() {
+      appState.stock.penCapacity = Number(document.getElementById('inp-stock-pen-cap').value);
+      appState.stock.penQty = Math.max(1, Number(document.getElementById('inp-stock-pen-qty').value || 1));
+      saveState();
+      renderAllModeB();
+    }
+
+    function startNewPenCycle() {
+      appState.stock.activePenOpenDate = TODAY_STR;
+      saveState();
+      renderAllModeB();
+      showToast('새 40mg 퀵펜 개봉일이 오늘로 초기화되었습니다.');
+    }
+
+    function adjustKrCount(type, delta) {
+      if (type === '2.5') appState.krCounts.c25 = Math.max(0, Number(appState.krCounts.c25 || 0) + delta);
+      else appState.krCounts.c50 = Math.max(0, Number(appState.krCounts.c50 || 0) + delta);
+      saveState();
+      renderAllModeB();
+    }
+
+    function setKrCountDirect() {
+      appState.krCounts.c25 = Math.max(0, Number(document.getElementById('inp-kr-25-count').value || 0));
+      appState.krCounts.c50 = Math.max(0, Number(document.getElementById('inp-kr-50-count').value || 0));
+      saveState();
+      renderAllModeB();
+    }
+
+    function renderDoseHistoryChart(recent) {
+      const container = document.getElementById('chart-dose-history');
+      if (!recent.length) return;
+      const W = 440, H = 180, padL = 30, padR = 14, padT = 18, padB = 24;
+      const cW = W - padL - padR, cH = H - padT - padB;
+      const maxMg = Math.max(10, Math.ceil(Math.max(...recent.map(d => Number(d.doseMg))) + 1));
+      const gap = cW / recent.length;
+      const bw = Math.min(18, gap * 0.55);
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-full">
+          <line x1="${padL}" y1="${padT + cH}" x2="${W - padR}" y2="${padT + cH}" stroke="#E5E8EB" stroke-opacity="0.7"/>
+          ${recent.map((d, i) => {
+            const cx = padL + i * gap + gap / 2;
+            const h = (Number(d.doseMg) / maxMg) * cH;
+            const y = padT + cH - h;
+            return `
+              <rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="#6B5CE7"/>
+              <text x="${cx}" y="${y - 4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6B5CE7">${d.doseMg}</text>
+              <text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="9" fill="#8B95A1">${formatDateKR(d.date)}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // MODALS & CRUD HANDLERS
+    // =========================================================================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function openProfileModal() {
+      const p = appState.profile;
+      document.getElementById('inp-prof-height').value = p.height;
+      document.getElementById('inp-prof-age').value = p.age;
+      document.getElementById('inp-prof-gender').value = p.gender;
+      document.getElementById('inp-prof-start-date').value = p.startDate;
+      document.getElementById('inp-prof-start-weight').value = p.startWeight;
+      document.getElementById('inp-prof-goal-weight').value = p.goalWeight;
+      openModal('profileModal');
+    }
+
+    function saveProfileForm(e) {
+      e.preventDefault();
+      appState.profile = {
+        height: Number(document.getElementById('inp-prof-height').value),
+        age: Number(document.getElementById('inp-prof-age').value),
+        gender: document.getElementById('inp-prof-gender').value,
+        startDate: document.getElementById('inp-prof-start-date').value,
+        startWeight: Number(document.getElementById('inp-prof-start-weight').value),
+        goalWeight: Number(document.getElementById('inp-prof-goal-weight').value)
+      };
+      saveState();
+      closeModal('profileModal');
+      renderAllModeA();
+      showToast('내 정보 및 목표 체중이 저장되었습니다.');
+    }
+
+    function openQuickWeightModal() {
+      document.getElementById('weight-modal-title').textContent = '체중 · 신체 둘레 기록';
+      document.getElementById('inp-weight-id').value = '';
+      document.getElementById('inp-weight-date').value = TODAY_STR;
+      document.getElementById('inp-weight-val').value = getCurrentWeight();
+      document.getElementById('inp-circ-waist').value = '';
+      document.getElementById('inp-circ-belly').value = '';
+      document.getElementById('inp-circ-chest').value = '';
+      document.getElementById('inp-circ-hip').value = '';
+      openModal('weightModal');
+    }
+
+    function editWeightRecord(id) {
+      const item = appState.weights.find(w => w.id === id);
+      if (!item) return;
+      document.getElementById('weight-modal-title').textContent = '체중 · 신체 둘레 수정';
+      document.getElementById('inp-weight-id').value = item.id;
+      document.getElementById('inp-weight-date').value = item.date;
+      document.getElementById('inp-weight-val').value = item.weight;
+      document.getElementById('inp-circ-waist').value = item.waist || '';
+      document.getElementById('inp-circ-belly').value = item.belly || '';
+      document.getElementById('inp-circ-chest').value = item.chest || '';
+      document.getElementById('inp-circ-hip').value = item.hip || '';
+      openModal('weightModal');
+    }
+
+    function saveWeightForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('inp-weight-id').value;
+      const date = document.getElementById('inp-weight-date').value;
+      const weight = Number(document.getElementById('inp-weight-val').value);
+      const waist = document.getElementById('inp-circ-waist').value ? Number(document.getElementById('inp-circ-waist').value) : null;
+      const belly = document.getElementById('inp-circ-belly').value ? Number(document.getElementById('inp-circ-belly').value) : null;
+      const chest = document.getElementById('inp-circ-chest').value ? Number(document.getElementById('inp-circ-chest').value) : null;
+      const hip = document.getElementById('inp-circ-hip').value ? Number(document.getElementById('inp-circ-hip').value) : null;
+
+      if (id) {
+        const idx = appState.weights.findIndex(w => w.id === id);
+        if (idx >= 0) appState.weights[idx] = { id, date, weight, waist, belly, chest, hip };
+      } else {
+        appState.weights.push({ id: 'w_' + Date.now(), date, weight, waist, belly, chest, hip });
+      }
+      saveState();
+      closeModal('weightModal');
+      renderAllModeA();
+      showToast('체중 · 둘레 기록이 저장되었습니다.');
+    }
+
+    function deleteWeightRecord(id) {
+      appState.weights = appState.weights.filter(w => w.id !== id);
+      saveState();
+      renderAllModeA();
+      showToast('기록이 삭제되었습니다.');
+    }
+
+    function openInbodyModal() {
+      document.getElementById('inp-inb-date').value = TODAY_STR;
+      document.getElementById('inp-inb-weight').value = getCurrentWeight();
+      document.getElementById('inp-inb-muscle').value = '';
+      document.getElementById('inp-inb-fat').value = '';
+      document.getElementById('inp-inb-visceral').value = 9;
+      openModal('inbodyModal');
+    }
+
+    function saveInbodyForm(e) {
+      e.preventDefault();
+      appState.inbody.push({
+        id: 'inb_' + Date.now(),
+        date: document.getElementById('inp-inb-date').value,
+        weight: Number(document.getElementById('inp-inb-weight').value),
+        muscleKg: Number(document.getElementById('inp-inb-muscle').value),
+        fatPct: Number(document.getElementById('inp-inb-fat').value),
+        visceral: Number(document.getElementById('inp-inb-visceral').value)
+      });
+      saveState();
+      closeModal('inbodyModal');
+      renderInbodySection();
+      showToast('인바디 기록이 저장되었습니다.');
+    }
+
+    function deleteInbodyRecord(id) {
+      appState.inbody = appState.inbody.filter(i => i.id !== id);
+      saveState();
+      renderInbodySection();
+      showToast('삭제되었습니다.');
+    }
+
+    function openDoseModal() {
+      const doses = getSortedDoses();
+      const last = doses[doses.length - 1];
+      document.getElementById('dose-modal-title').textContent = '40mg 퀵펜 투약 기록';
+      document.getElementById('inp-dose-id').value = '';
+      document.getElementById('inp-dose-date').value = TODAY_STR;
+      document.getElementById('inp-dose-weight').value = '';
+      document.getElementById('inp-dose-mg').value = last ? last.doseMg : 5.0;
+      document.getElementById('inp-dose-clicks').value = last ? last.clicks : 30;
+      document.getElementById('inp-dose-prime').value = 2;
+      openModal('doseModal');
+    }
+
+    function editDoseRecord(id) {
+      const d = appState.doses.find(item => item.id === id);
+      if (!d) return;
+      document.getElementById('dose-modal-title').textContent = '40mg 퀵펜 투약 수정';
+      document.getElementById('inp-dose-id').value = d.id;
+      document.getElementById('inp-dose-date').value = d.date;
+      const matchedW = appState.weights.find(w => w.date === d.date);
+      document.getElementById('inp-dose-weight').value = matchedW ? matchedW.weight : '';
+      document.getElementById('inp-dose-mg').value = d.doseMg;
+      document.getElementById('inp-dose-clicks').value = d.clicks;
+      document.getElementById('inp-dose-prime').value = d.primeClicks || 0;
+      const r = document.querySelector(`input[name="injSite"][value="${d.site}"]`);
+      if (r) r.checked = true;
+      openModal('doseModal');
+    }
+
+    function apply40Preset(mg, clicks) {
+      document.getElementById('inp-dose-mg').value = mg;
+      document.getElementById('inp-dose-clicks').value = clicks;
+    }
+
+    function onDoseMgChange40() {
+      const mg = Number(document.getElementById('inp-dose-mg').value || 0);
+      document.getElementById('inp-dose-clicks').value = Math.min(60, Math.max(0, Math.round((mg / 10) * 60)));
+    }
+
+    function saveDoseForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('inp-dose-id').value;
+      const date = document.getElementById('inp-dose-date').value;
+      const doseMg = Number(document.getElementById('inp-dose-mg').value);
+      const clicks = Number(document.getElementById('inp-dose-clicks').value);
+      const primeClicks = Number(document.getElementById('inp-dose-prime').value);
+      const site = document.querySelector('input[name="injSite"]:checked')?.value || '복부 좌측';
+      const weightVal = document.getElementById('inp-dose-weight').value;
+
+      if (id) {
+        const idx = appState.doses.findIndex(d => d.id === id);
+        if (idx >= 0) appState.doses[idx] = { id, date, doseMg, clicks, primeClicks, site };
+      } else {
+        appState.doses.push({ id: 'd_' + Date.now(), date, doseMg, clicks, primeClicks, site });
+      }
+
+      // Sync weight on injection date if entered
+      if (weightVal !== '') {
+        const wNum = Number(weightVal);
+        const existingW = appState.weights.find(w => w.date === date);
+        if (existingW) existingW.weight = wNum;
+        else appState.weights.push({ id: 'w_' + Date.now(), date, weight: wNum });
+      }
+
+      saveState();
+      closeModal('doseModal');
+      renderAllModeB();
+      renderProfileSummary();
+      showToast('투약 기록 및 당일 체중이 저장되었습니다.');
+    }
+
+    function deleteDoseRecord(id) {
+      appState.doses = appState.doses.filter(d => d.id !== id);
+      saveState();
+      renderAllModeB();
+      renderProfileSummary();
+      showToast('투약 기록이 삭제되었습니다.');
+    }
+
+    function update40Calc() {
+      const mg = Number(document.getElementById('calc40-target').value);
+      const clicks = Math.round((mg / 10) * 60);
+      document.getElementById('calc40-clicks').textContent = `${clicks} 클릭`;
+      document.getElementById('calc40-detail').textContent = `정규 40mg 기준 ${Math.floor(40 / mg)}회 / 골든포함 50mg 기준 ${Math.floor(50 / mg)}회 사용`;
+    }
+
+    function downloadNextShotICS() {
+      const doses = getSortedDoses();
+      const last = doses[doses.length - 1];
+      const nextDate = addDays(last ? last.date : TODAY_STR, 7).replace(/-/g, '');
+      const mg = last ? last.doseMg : 5;
+      const clicks = last ? last.clicks : 30;
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
+        `DTSTART:${nextDate}T080000`, `DTEND:${nextDate}T083000`,
+        `SUMMARY:💉 40mg 퀵펜 ${mg}mg 투약일 (${clicks}클릭)`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('
+');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `mounjaro_40mg_${nextDate}.ics`;
+      a.click();
+      showToast('캘린더(.ics) 알림 파일이 저장되었습니다.');
+    }
+
+    function exportJSONBackup() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' }));
+      a.download = `mounjaro_care_backup_${TODAY_STR}.json`;
+      a.click();
+      showToast('JSON 백업 파일이 저장되었습니다.');
+    }
+
+    function importJSONBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.profile && Array.isArray(parsed.weights)) {
+            appState = parsed;
+            saveState();
+            closeModal('backupModal');
+            renderAllModeA();
+            renderAllModeB();
+            showToast('백업 데이터가 복원되었습니다.');
+          }
+        } catch (err) { showToast('올바른 JSON 백업 파일이 아닙니다.'); }
+      };
+      r.readAsText(file);
+    }
+
+    function exportCSVExcel() {
+      let csv = '﻿날짜,체중(kg),BMI,허리(cm),복부(cm),가슴(cm),엉덩이(cm),40mg퀵펜용량(mg),클릭수,부위
+';
+      const weights = getSortedWeights();
+      const doses = getSortedDoses();
+      const dates = [...new Set([...weights.map(w => w.date), ...doses.map(d => d.date)])].sort();
+      dates.forEach(dt => {
+        const w = weights.find(x => x.date === dt);
+        const d = doses.find(x => x.date === dt);
+        csv += [
+          dt,
+          w ? w.weight : '',
+          w ? calculateBMI(w.weight, appState.profile.height).toFixed(1) : '',
+          w?.waist || '', w?.belly || '', w?.chest || '', w?.hip || '',
+          d ? d.doseMg : '', d ? d.clicks : '', d ? d.site : ''
+        ].join(',') + '
+';
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `mounjaro_records_${TODAY_STR}.csv`;
+      a.click();
+      showToast('CSV 파일이 다운로드되었습니다.');
+    }
+
+    // Two-step Reset Confirmation
+    function triggerResetStep1() {
+      document.getElementById('reset-step1-box').classList.add('hidden');
+      document.getElementById('reset-step2-box').classList.remove('hidden');
+    }
+    function cancelResetStep() {
+      document.getElementById('reset-step2-box').classList.add('hidden');
+      document.getElementById('reset-step1-box').classList.remove('hidden');
+    }
+    function confirmFinalReset() {
+      appState = {
+        profile: { height: 178, age: 29, gender: 'M', startDate: TODAY_STR, startWeight: 90.0, goalWeight: 75.0 },
+        weights: [{ id: 'w_init', date: TODAY_STR, weight: 90.0 }],
+        inbody: [],
+        doses: [],
+        krCounts: { c25: 0, c50: 0 },
+        stock: { penCapacity: 50, penQty: 1, activePenOpenDate: TODAY_STR }
+      };
+      saveState();
+      cancelResetStep();
+      closeModal('backupModal');
+      renderAllModeA();
+      renderAllModeB();
+      showToast('모든 기록이 완전히 초기화되었습니다.');
+    }
+
+    function restoreDemoData() {
+      appState = getDefaultDemoState();
+      saveState();
+      cancelResetStep();
+      closeModal('backupModal');
+      renderAllModeA();
+      renderAllModeB();
+      showToast('기본 샘플 데이터가 복구되었습니다.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('header-today-date').textContent = formatDateKR(TODAY_STR, true);
+      update40Calc();
+      renderAllModeA();
+      renderAllModeB();
+    });
+  </script>
+</body>
+</html>
